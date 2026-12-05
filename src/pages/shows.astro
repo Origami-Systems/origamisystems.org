@@ -1,0 +1,447 @@
+---
+import { AppSubmitButton, Card } from "@origami-systems/ui";
+import {
+    CalendarClock,
+    Clapperboard,
+    FileUp,
+    Monitor,
+    Repeat2,
+    UsersRound,
+} from "@lucide/astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import TheShowsAppWordmark from "@/wordmarks/TheShowsAppWordmark.astro";
+
+const features = [
+    {
+        title: "Plan the run of show",
+        icon: CalendarClock,
+        text: "Build a rundown with segments, cues, durations, and notes. Reorder items as plans change and see the schedule update.",
+    },
+    {
+        title: "Collect speaker files",
+        icon: FileUp,
+        text: "Give speakers their own link to upload presentations and share the details the production team needs.",
+    },
+    {
+        title: "Run the show",
+        icon: Clapperboard,
+        text: "Advance cues, track the clock, and see when a segment runs over or under its planned time.",
+    },
+    {
+        title: "Keep speakers on cue",
+        icon: Monitor,
+        text: "Show speakers a timer and stage messages on a confidence monitor while the crew follows the rundown.",
+    },
+    {
+        title: "Work with your crew",
+        icon: UsersRound,
+        text: "Give producers, operators, and AV crew views and permissions suited to their roles.",
+    },
+    {
+        title: "Prepare for the next show",
+        icon: Repeat2,
+        text: "Reuse templates and past rundowns, then review planned and actual timing after each run.",
+    },
+];
+const rundown = [
+    { time: "9:00 AM", title: "Welcome", detail: "5 min" },
+    { time: "9:05 AM", title: "Opening presentation", detail: "25 min" },
+    { time: "9:30 AM", title: "Panel discussion", detail: "30 min" },
+    { time: "10:00 AM", title: "Break", detail: "15 min" },
+];
+---
+
+<MainLayout
+    title="The Shows App - Origami Systems"
+    description="Plan rundowns, collect speaker presentations, and keep your crew on cue with The Shows App. Coming soon."
+    mainClass="marketing shows-page"
+>
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="wordmark">
+                <TheShowsAppWordmark />
+            </div>
+            <h1>Keep the show on track.</h1>
+            <p class="hero-tagline">
+                Plan your show, collect presentations, and keep your crew and
+                speakers on cue.
+            </p>
+            <p class="coming-soon">Coming soon</p>
+            <div class="actions">
+                <a href="/contact">
+                    <AppSubmitButton client:only="vue">
+                        Talk to Us
+                    </AppSubmitButton>
+                </a>
+            </div>
+        </div>
+        <div class="show-preview" aria-label="Example of a show rundown">
+            <div class="preview-header">
+                <span>Example rundown</span>
+                <strong>Community Conference</strong>
+                <span>Saturday morning</span>
+            </div>
+            <div class="preview-rows">
+                {rundown.map((item) => (
+                    <div class="preview-row">
+                        <span>{item.time}</span>
+                        <strong>{item.title}</strong>
+                        <span>{item.detail}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="section-intro centered">
+            <h2>Everyone follows the same plan.</h2>
+            <p>
+                Conferences, services, and live events take coordination. The
+                Shows App is being designed to give organizers, speakers, and
+                crew a shared plan for what happens next.
+            </p>
+        </div>
+    </section>
+
+    <section class="feature-grid" aria-label="Planned features">
+        {features.map((feature, index) => (
+            <Card
+                class:list={[
+                    "feature",
+                    { wide: index === 0 || index === features.length - 1 },
+                ]}
+            >
+                <span class="feature-icon">
+                    <feature.icon size={24} aria-hidden="true" />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                {index === 0 && (
+                    <div class="feature-example">
+                        <span>
+                            Opening presentation <strong>25 min</strong>
+                        </span>
+                        <span>
+                            Panel discussion <strong>30 min</strong>
+                        </span>
+                        <span>
+                            Break <strong>15 min</strong>
+                        </span>
+                    </div>
+                )}
+                {index === features.length - 1 && (
+                    <div class="feature-example">
+                        <span>
+                            Opening presentation <strong>Planned 25 min</strong>
+                        </span>
+                        <span>
+                            Actual time <strong>27 min</strong>
+                        </span>
+                    </div>
+                )}
+            </Card>
+        ))}
+    </section>
+
+    <section class="getting-started">
+        <div class="steps-title">
+            <h2>One plan for show day.</h2>
+        </div>
+        <p class="steps-description">
+            The Shows App is planned to support the work before, during, and
+            after an event.
+        </p>
+        <ol class="steps">
+            <li>
+                <strong>Build the rundown</strong>
+                <p>Add segments, timing, and notes for your crew.</p>
+            </li>
+            <li>
+                <strong>Get ready</strong>
+                <p>Collect speaker files and share the plan with your team.</p>
+            </li>
+            <li>
+                <strong>Run and review</strong>
+                <p>Follow cues during the show and review timing afterward.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="cta">
+        <div class="cta-copy">
+            <h2>The Shows App is coming soon.</h2>
+            <p>
+                Have a question or want to tell us about your events? We'd like
+                to hear from you.
+            </p>
+        </div>
+        <div class="actions">
+            <a href="/contact">
+                <AppSubmitButton client:only="vue">Talk to Us</AppSubmitButton>
+            </a>
+        </div>
+    </section>
+</MainLayout>
+
+<style>
+    :global(main.shows-page) {
+        --accent: var(--shows-app);
+        gap: 7rem;
+    }
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+        align-items: center;
+        gap: clamp(3rem, 7vw, 7rem);
+        min-height: 620px;
+        width: 100%;
+    }
+    .hero-copy {
+        padding-left: 20px;
+    }
+    .wordmark {
+        width: min(250px, 70%);
+        margin-bottom: 2.5rem;
+    }
+    h1 {
+        margin: 0;
+        font-size: clamp(3.4rem, 7vw, 6.2rem);
+        letter-spacing: -5px;
+        line-height: 0.92;
+    }
+    .hero-tagline {
+        margin: 1.1rem 0 0;
+        color: var(--text-1);
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .coming-soon {
+        color: var(--accent);
+        font-weight: 800;
+        margin: 1.5rem 0 0;
+    }
+    .hero .actions {
+        margin-top: 1rem;
+    }
+    .show-preview {
+        width: 100%;
+        padding: 14px;
+        border: var(--border);
+        border-radius: calc(var(--border-radius) + 6px);
+        background: var(--background-0);
+    }
+    .preview-header {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-height: 150px;
+        justify-content: center;
+        padding: 22px;
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: color-mix(in srgb, var(--accent) 20%, var(--background-0));
+    }
+    .preview-header strong {
+        font-size: 1.5rem;
+        line-height: 1.15;
+    }
+    .preview-header span,
+    .preview-row span {
+        color: var(--subtext-0);
+        font-size: var(--text-size-small);
+    }
+    .preview-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding-top: 14px;
+    }
+    .preview-row {
+        display: grid;
+        grid-template-columns: 76px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border: var(--border);
+        border-radius: var(--border-radius);
+    }
+    .page-section .section-intro {
+        max-width: 850px;
+    }
+    .page-section .section-intro h2,
+    .getting-started h2 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+    }
+    .page-section .section-intro p {
+        max-width: 720px;
+        margin: 1.4rem auto 0;
+        line-height: 1.7;
+    }
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: min(1000px, 100%);
+    }
+    .feature {
+        max-width: unset !important;
+    }
+    .feature.wide {
+        grid-column: span 2;
+    }
+    .feature :global(.v-container) {
+        display: grid;
+        grid-template-areas: "icon" "title" "text";
+    }
+    .feature.wide :global(.v-container) {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "icon example" "title example" "text example";
+        column-gap: 20px;
+    }
+    .feature-icon {
+        grid-area: icon;
+        width: 48px;
+        height: 48px;
+        margin-bottom: auto;
+    }
+    .feature h3 {
+        grid-area: title;
+        margin: 0;
+    }
+    .feature p {
+        grid-area: text;
+    }
+    .feature-example {
+        grid-area: example;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .feature-example span {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--background-1);
+        border-radius: 13px;
+        padding: 10px;
+        font-size: 0.88rem;
+    }
+    .getting-started {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: min(1000px, 100%);
+    }
+    .steps-title {
+        grid-column: span 2;
+        align-self: center;
+    }
+    .steps-description {
+        margin: 0;
+        padding: 5px 10px;
+        color: var(--subtext-0);
+        line-height: 1.65;
+    }
+    .steps {
+        grid-column: span 3;
+        display: grid;
+        grid-template-columns: subgrid;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: step;
+    }
+    .steps li {
+        display: flex;
+        flex-direction: column;
+        border-top: 2px solid var(--background-1);
+        padding: 1.4rem 0.4rem 0;
+        counter-increment: step;
+    }
+    .steps li::before {
+        content: "0" counter(step);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+    .steps strong {
+        margin-top: 2rem;
+        font-size: 1.18rem;
+    }
+    .steps p {
+        margin: 0.5rem 0 0;
+        color: var(--subtext-0);
+        line-height: 1.5;
+    }
+    @media (max-width: 850px) {
+        :global(main.shows-page) {
+            gap: 5rem;
+        }
+        .hero {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+        .hero-copy {
+            text-align: center;
+            padding-left: 0;
+        }
+        .wordmark,
+        .hero-tagline {
+            margin-inline: auto;
+        }
+        .hero .actions {
+            justify-content: center;
+        }
+        .show-preview {
+            max-width: 520px;
+            margin-inline: auto;
+        }
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+        .feature.wide {
+            grid-column: auto;
+        }
+        .feature.wide :global(.v-container) {
+            grid-template-columns: 1fr;
+            grid-template-areas: "icon" "title" "text" "example";
+        }
+    }
+    @media (max-width: 650px) {
+        :global(main.shows-page) {
+            gap: 4.5rem;
+        }
+        h1 {
+            font-size: clamp(3.2rem, 16vw, 4.8rem);
+        }
+        .getting-started,
+        .steps {
+            grid-template-columns: 1fr;
+        }
+        .steps-title,
+        .steps-description,
+        .steps {
+            grid-column: 1;
+        }
+        .steps li {
+            margin-top: 1rem;
+        }
+    }
+    @media (max-width: 430px) {
+        .show-preview {
+            padding: 10px;
+        }
+        .preview-row {
+            grid-template-columns: 65px 1fr auto;
+            padding: 10px;
+            gap: 6px;
+        }
+    }
+</style>
