@@ -8,6 +8,8 @@ import signupsLight from "@assets/icons/signups/light/rounded.png";
 import signupsDark from "@assets/icons/signups/dark/rounded.png";
 import gradesLight from "@assets/icons/grades/light/rounded.png";
 import gradesDark from "@assets/icons/grades/dark/rounded.png";
+import showsLight from "@assets/icons/shows/light/rounded.png";
+import showsDark from "@assets/icons/shows/dark/rounded.png";
 
 const products = [
     {
@@ -34,6 +36,17 @@ const products = [
         light: gradesLight,
         dark: gradesDark,
         soon: true,
+        theme: "grades" as const,
+    },
+    {
+        name: "The Shows App",
+        description: "Rundowns, presentations, and cues for your show.",
+        href: "/shows",
+        accent: "var(--shows-app)",
+        light: showsLight,
+        dark: showsDark,
+        soon: true,
+        theme: "shows" as const,
     },
 ];
 ---
@@ -59,7 +72,7 @@ const products = [
                             <small>{product.description}</small>
                         </span>
                         {product.soon ? (
-                            <Badge theme="grades">Coming soon</Badge>
+                            <Badge theme={product.theme}>Coming soon</Badge>
                         ) : (
                             <ArrowUpRight size={20} class="arrow" aria-hidden="true" />
                         )}
@@ -100,6 +113,9 @@ const products = [
     }
     li:nth-child(3) .product {
         margin-left: clamp(0px, 8vw, 80px);
+    }
+    li:nth-child(4) .product {
+        margin-left: clamp(0px, 12vw, 120px);
     }
     a.product:hover,
     a.product:focus-visible {

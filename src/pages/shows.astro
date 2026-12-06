@@ -53,6 +53,8 @@ const rundown = [
 
 <MainLayout
     title="The Shows App - Origami Systems"
+    image="/icons/shows/light/icon-square@3x.png"
+    imageAlt="The Shows App icon"
     description="Plan rundowns, collect speaker presentations, and keep your crew on cue with The Shows App. Coming soon."
     mainClass="marketing shows-page"
 >
@@ -66,8 +68,8 @@ const rundown = [
                 Plan your show, collect presentations, and keep your crew and
                 speakers on cue.
             </p>
-            <p class="coming-soon">Coming soon</p>
             <div class="actions">
+                <p class="coming-soon">Coming soon</p>
                 <a href="/contact">
                     <AppSubmitButton client:only="vue">
                         Talk to Us
@@ -235,9 +237,11 @@ const rundown = [
     .coming-soon {
         color: var(--accent);
         font-weight: 800;
-        margin: 1.5rem 0 0;
+        margin: 0;
     }
     .hero .actions {
+        align-items: center;
+        column-gap: 1.5rem;
         margin-top: 1rem;
     }
     .show-preview {

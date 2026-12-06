@@ -41,6 +41,8 @@ const features = [
 
 <MainLayout
     title="The Grades App - Origami Systems"
+    image="/icons/grades/light/square@3x.png"
+    imageAlt="The Grades App icon"
     description="Gradebooks, attendance, coursework, and student records for schools. The Grades App is coming soon."
     mainClass="marketing grades-page"
 >
@@ -53,8 +55,8 @@ const features = [
             <p class="hero-tagline">
                 A place for coursework, grades, attendance, and student records.
             </p>
-            <p class="coming-soon">Coming soon</p>
             <div class="actions">
+                <p class="coming-soon">Coming soon</p>
                 <a href="/contact">
                     <AppSubmitButton client:only="vue">
                         Talk to Us
@@ -163,9 +165,11 @@ const features = [
     .coming-soon {
         color: var(--accent);
         font-weight: 700;
-        margin: 1.5rem 0 0;
+        margin: 0;
     }
     .hero .actions {
+        align-items: center;
+        column-gap: 1.5rem;
         margin-top: 1.5rem;
     }
     .class-preview {

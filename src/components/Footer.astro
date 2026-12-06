@@ -26,14 +26,14 @@ import IconLight from "@assets/icons/light/icon.png";
     <div class="footer-right">
         <div class="footer-columns">
             <div>
-                <h4>Origami Systems</h4>
+                <h4>Company</h4>
                 <a href="/">Home</a>
                 <a href="/about">About</a>
                 <a href="/schools">For Schools</a>
                 <a href="/blog">Blog</a>
             </div>
             <div>
-                <h4>Apps</h4>
+                <h4>Products</h4>
                 <a
                     href="https://account.origamisystems.org"
                     target="_blank"
@@ -84,8 +84,7 @@ import IconLight from "@assets/icons/light/icon.png";
                 </a>
             </div>
             <div>
-                <h4>Support</h4>
-                <a href="/about">About</a>
+                <h4>Help</h4>
                 <a
                     href="https://help.origamisystems.org"
                     target="_blank"
@@ -97,9 +96,6 @@ import IconLight from "@assets/icons/light/icon.png";
                     Status
                 </a>
                 <a href="/faq">FAQ</a>
-            </div>
-            <div>
-                <h4>Legal</h4>
                 <a href="/terms">Terms</a>
                 <a href="/privacy">Privacy</a>
             </div>
@@ -134,9 +130,9 @@ import IconLight from "@assets/icons/light/icon.png";
         text-decoration: none;
     }
     .footer .footer-right .footer-columns {
-        display: flex;
-        flex-direction: row;
-        gap: 3rem;
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        gap: 2.5rem;
         text-align: left;
     }
     .footer .footer-right .footer-columns h4 {
@@ -199,9 +195,8 @@ import IconLight from "@assets/icons/light/icon.png";
             width: 100%;
         }
         .footer .footer-right .footer-columns {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
+            display: grid;
+            grid-template-columns: repeat(4, max-content);
             justify-content: center;
             gap: 1rem 2.5rem;
             width: 100%;
@@ -214,7 +209,7 @@ import IconLight from "@assets/icons/light/icon.png";
             padding: 0.25rem 0;
         }
     }
-    @media (max-width: 560px) {
+    @media (max-width: 750px) {
         .footer .footer-right .footer-columns {
             display: grid;
             grid-template-columns: repeat(2, auto);

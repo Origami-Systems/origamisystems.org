@@ -10,6 +10,9 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
     site: "https://origamisystems.org",
     output: "static",
+    redirects: {
+        "/house": "https://the-house-app.com",
+    },
     integrations: [vue(), sitemap(), mdx()],
     experimental: {
         contentIntellisense: true,

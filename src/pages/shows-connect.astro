@@ -47,6 +47,8 @@ const features = [
 
 <MainLayout
     title="The Shows App Connect - Origami Systems"
+    image="/icons/shows/light/icon-square@3x.png"
+    imageAlt="The Shows App icon"
     description="The Shows App Connect is a planned local companion for running prepared shows on your venue network, even without internet."
     mainClass="marketing shows-connect-page"
 >
@@ -60,8 +62,8 @@ const features = [
                 The Shows App Connect brings your show, media, and screens onto
                 your venue network.
             </p>
-            <p class="coming-soon">Coming soon</p>
             <div class="actions">
+                <p class="coming-soon">Coming soon</p>
                 <a href="/shows">
                     <AppSubmitButton client:only="vue">
                         Explore The Shows App
@@ -276,9 +278,11 @@ const features = [
     .coming-soon {
         color: var(--accent);
         font-weight: 800;
-        margin: 1.5rem 0 0;
+        margin: 0;
     }
     .hero .actions {
+        align-items: center;
+        column-gap: 1.5rem;
         margin-top: 1rem;
     }
     .show-preview {
