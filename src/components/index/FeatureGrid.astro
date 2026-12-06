@@ -1,25 +1,30 @@
 ---
 import { AppSubmitButton, Card, CardGrid, IconButton } from "@origami-systems/ui";
 import { Image } from "astro:assets";
-import { ArrowUpRight, BookOpen, Bug, KeyRound } from "@lucide/astro";
-import houseLight from "@assets/icons/house/light/favicon.svg";
-import houseDark from "@assets/icons/house/dark/favicon.svg";
-import signupsLight from "@assets/icons/signups/light/favicon.svg";
-import signupsDark from "@assets/icons/signups/dark/favicon.svg";
-import gradesLight from "@assets/icons/grades/light/favicon.svg";
-import gradesDark from "@assets/icons/grades/dark/favicon.svg";
+import { ArrowUpRight, BookOpen, Bug } from "@lucide/astro";
+import accountLight from "@assets/icons/account/light/icon.svg";
+import accountDark from "@assets/icons/account/dark/icon.svg";
+import houseLight from "@assets/icons/house/light/icon.svg";
+import houseDark from "@assets/icons/house/dark/icon.svg";
+import signupsLight from "@assets/icons/signups/light/icon.svg";
+import signupsDark from "@assets/icons/signups/dark/icon.svg";
+import gradesLight from "@assets/icons/grades/light/icon.svg";
+import gradesDark from "@assets/icons/grades/dark/icon.svg";
+import showsLight from "@assets/icons/shows/light/icon.svg";
+import showsDark from "@assets/icons/shows/dark/icon.svg";
 
 const apps = [
-    { name: "The House App", accent: "var(--house-app)", light: houseLight, dark: houseDark },
-    { name: "The Signups App", accent: "var(--signups-app)", light: signupsLight, dark: signupsDark },
-    { name: "The Grades App", accent: "var(--grades-app)", light: gradesLight, dark: gradesDark },
+    { name: "The House App", light: houseLight, dark: houseDark },
+    { name: "The Signups App", light: signupsLight, dark: signupsDark },
+    { name: "The Grades App", light: gradesLight, dark: gradesDark },
+    { name: "The Shows App", light: showsLight, dark: showsDark },
 ];
 ---
 
 <CardGrid class="card-grid-wide feature-grid" minWidth="300px">
     <Card heading="h3" class="account">
         <span slot="title" class="card-title-row"
-            ><span class="feature-icon"><KeyRound size={22} aria-hidden="true" /></span
+            ><span class="account-icon"><Image src={accountLight} alt="" class="fav-light" /><Image src={accountDark} alt="" class="fav-dark" /></span
             >One account for every app</span
         >
         <div class="account-body">
@@ -35,10 +40,9 @@ const apps = [
             <ul class="mini-apps" aria-label="Apps that use your account">
                 {
                     apps.map((app) => (
-                        <li style={`--accent: ${app.accent}`}>
-                            <Image src={app.light} alt="" width="24" height="24" class="fav fav-light" />
-                            <Image src={app.dark} alt="" width="24" height="24" class="fav fav-dark" />
-                            {app.name}
+                        <li aria-label={app.name}>
+                            <Image src={app.light} alt="" width="56" height="56" class="fav fav-light" />
+                            <Image src={app.dark} alt="" width="56" height="56" class="fav fav-dark" />
                         </li>
                     ))
                 }
@@ -66,7 +70,7 @@ const apps = [
     }
     .account-body {
         display: grid;
-        grid-template-columns: 1fr auto;
+        grid-template-columns: minmax(0, 1fr) minmax(160px, 25%);
         align-items: center;
         gap: var(--space-section);
     }
@@ -76,31 +80,29 @@ const apps = [
         align-items: flex-start;
         gap: var(--space-control);
     }
+    .account-icon,
+    .account-icon :global(img) {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+    }
     .mini-apps {
         list-style: none;
         margin: 0;
         padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        min-width: 210px;
+        display: grid;
+        grid-template-columns: repeat(2, 56px);
+        gap: 1rem;
+        justify-self: center;
     }
     .mini-apps li {
         display: flex;
         align-items: center;
-        gap: var(--space-control);
-        padding: 8px 12px;
-        border: 1px solid var(--accent);
-        border-radius: 13px;
-        background: color-mix(in srgb, var(--accent) 14%, transparent);
-        color: var(--text-0);
-        font-size: var(--text-size-small);
-        font-weight: var(--weight-label);
     }
     .fav {
         flex-shrink: 0;
-        width: 24px;
-        height: 24px;
+        width: 56px;
+        height: 56px;
     }
     .fav-dark {
         display: none;
