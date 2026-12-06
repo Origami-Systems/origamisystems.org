@@ -1,0 +1,568 @@
+---
+import { AppSubmitButton, Card } from "@origami-systems/ui";
+import {
+    CloudUpload,
+    HardDriveDownload,
+    Laptop,
+    Monitor,
+    Network,
+    WifiOff,
+} from "@lucide/astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import TheShowsAppWordmark from "@/wordmarks/TheShowsAppWordmark.astro";
+
+const features = [
+    {
+        title: "Prepare your show locally",
+        icon: HardDriveDownload,
+        text: "Download your rundown, slides, and media before showtime, with checks for missing files and available storage.",
+    },
+    {
+        title: "Keep running offline",
+        icon: WifiOff,
+        text: "Run cues and timers from your local network when the internet is unavailable, using the show and files you prepared.",
+    },
+    {
+        title: "Connect your screens",
+        icon: Monitor,
+        text: "Connect operator screens and displays to the local show so the crew can follow along on the venue network.",
+    },
+    {
+        title: "Sync when you're back online",
+        icon: CloudUpload,
+        text: "Save show activity locally and send it back to the cloud when a connection returns.",
+    },
+    {
+        title: "Choose how to run it",
+        icon: Laptop,
+        text: "Use the planned desktop app to manage Connect, or run the local server without a desktop interface.",
+    },
+    {
+        title: "Work with your setup",
+        icon: Network,
+        text: "Support for outside production tools and additional AV outputs is planned for later versions.",
+    },
+];
+---
+
+<MainLayout
+    title="The Shows App Connect - Origami Systems"
+    description="The Shows App Connect is a planned local companion for running prepared shows on your venue network, even without internet."
+    mainClass="marketing shows-connect-page"
+>
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="wordmark">
+                <TheShowsAppWordmark />
+            </div>
+            <h1>Keep your show running locally.</h1>
+            <p class="hero-tagline">
+                The Shows App Connect brings your show, media, and screens onto
+                your venue network.
+            </p>
+            <p class="coming-soon">Coming soon</p>
+            <div class="actions">
+                <a href="/shows">
+                    <AppSubmitButton client:only="vue">
+                        Explore The Shows App
+                    </AppSubmitButton>
+                </a>
+                <a href="/contact">
+                    <AppSubmitButton client:only="vue">
+                        Talk to Us
+                    </AppSubmitButton>
+                </a>
+            </div>
+        </div>
+        <div class="show-preview" aria-label="Example show operator view">
+            <div class="preview-heading">
+                <div>
+                    <strong>Community Conference</strong>
+                    <span>Example show</span>
+                </div>
+                <span class="offline-status">
+                    <WifiOff size={15} aria-hidden="true" /> Offline
+                </span>
+            </div>
+            <div class="operator-timer">
+                <div class="current-cue">
+                    <span>On now</span>
+                    <strong>Opening presentation</strong>
+                </div>
+                <div class="timer-count">
+                    <strong data-example-time>00:30</strong>
+                    <span data-example-timer-label>Remaining</span>
+                </div>
+                <div class="next-cue">
+                    <span>Next</span>
+                    <strong>Panel discussion</strong>
+                </div>
+            </div>
+            <div class="preview-details">
+                <div>
+                    <span>Local network</span>
+                    <strong>192.168.1.100:8585</strong>
+                </div>
+                <div>
+                    <span>Connected devices</span>
+                    <strong>3 screens</strong>
+                </div>
+            </div>
+            <div class="preview-caption">
+                <span>Rundown and media available locally</span>
+                <span>Changes saved locally</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="page-section">
+        <div class="section-intro centered">
+            <h2>A local home for show day.</h2>
+            <p>
+                Connect is being designed as a companion to The Shows App for
+                venues and production teams. Prepare a show ahead of time, then
+                run it on your local network with the files and screens you
+                need.
+            </p>
+        </div>
+    </section>
+
+    <section class="feature-grid" aria-label="Planned features">
+        {features.map((feature, index) => (
+            <Card
+                class:list={[
+                    "feature",
+                    { wide: index === 0 || index === features.length - 1 },
+                ]}
+            >
+                <span class="feature-icon">
+                    <feature.icon size={24} aria-hidden="true" />
+                </span>
+                <h3>{feature.title}</h3>
+                <p>{feature.text}</p>
+                {index === 0 && (
+                    <div class="feature-example">
+                        <span>
+                            Run of show <strong>Downloaded</strong>
+                        </span>
+                        <span>
+                            Slides and media <strong>Checked</strong>
+                        </span>
+                        <span>
+                            Storage <strong>Available</strong>
+                        </span>
+                    </div>
+                )}
+                {index === features.length - 1 && (
+                    <div class="feature-example">
+                        <span>
+                            Outside production tools <strong>Planned</strong>
+                        </span>
+                        <span>
+                            Additional AV outputs <strong>Future work</strong>
+                        </span>
+                    </div>
+                )}
+            </Card>
+        ))}
+    </section>
+
+    <section class="getting-started">
+        <div class="steps-title">
+            <h2>Ready before the doors open.</h2>
+        </div>
+        <p class="steps-description">
+            Connect is planned to help your team prepare, run, and sync a show.
+        </p>
+        <ol class="steps">
+            <li>
+                <strong>Prepare the show</strong>
+                <p>Download the rundown and media while you're online.</p>
+            </li>
+            <li>
+                <strong>Connect your screens</strong>
+                <p>
+                    Open the operator view and displays on your local network.
+                </p>
+            </li>
+            <li>
+                <strong>Run and sync</strong>
+                <p>
+                    Run the show locally and sync its activity when you're back
+                    online.
+                </p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="cta">
+        <div class="cta-copy">
+            <h2>The Shows App Connect is coming soon.</h2>
+            <p>
+                Tell us about your venue or production setup, or learn more
+                about The Shows App.
+            </p>
+        </div>
+        <div class="actions">
+            <a href="/contact">
+                <AppSubmitButton client:only="vue">Talk to Us</AppSubmitButton>
+            </a>
+            <a href="/shows">
+                <AppSubmitButton client:only="vue">
+                    Explore The Shows App
+                </AppSubmitButton>
+            </a>
+        </div>
+    </section>
+</MainLayout>
+
+<script>
+    const timer = document.querySelector<HTMLElement>(".operator-timer");
+    const time = timer?.querySelector<HTMLElement>("[data-example-time]");
+    const label = timer?.querySelector<HTMLElement>(
+        "[data-example-timer-label]",
+    );
+
+    if (timer && time && label) {
+        const end = Date.now() + 30_000;
+        const update = () => {
+            const seconds = Math.ceil((end - Date.now()) / 1000);
+            const absolute = Math.abs(seconds);
+            const minutes = Math.floor(absolute / 60);
+            const remainder = absolute % 60;
+            time.textContent = `${seconds < 0 ? "−" : ""}${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
+            label.textContent = seconds < 0 ? "Overtime" : "Remaining";
+            timer.dataset.timerState =
+                seconds < 0 ? "overtime" : seconds <= 5 ? "warning" : "normal";
+        };
+        update();
+        window.setInterval(update, 250);
+    }
+</script>
+
+<style>
+    :global(main.shows-connect-page) {
+        --accent: var(--shows-app);
+        gap: 7rem;
+    }
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+        align-items: center;
+        gap: clamp(3rem, 7vw, 7rem);
+        min-height: 620px;
+        width: 100%;
+    }
+    .hero-copy {
+        padding-left: 20px;
+    }
+    .wordmark {
+        width: min(250px, 70%);
+        margin-bottom: 2.5rem;
+    }
+    h1 {
+        margin: 0;
+        font-size: clamp(3rem, 5vw, 4.7rem);
+        letter-spacing: -0.055em;
+        line-height: 1;
+    }
+    .hero-tagline {
+        margin: 1.1rem 0 0;
+        color: var(--text-1);
+        font-size: clamp(1.2rem, 2vw, 1.5rem);
+        font-weight: 700;
+        line-height: 1.35;
+    }
+    .coming-soon {
+        color: var(--accent);
+        font-weight: 800;
+        margin: 1.5rem 0 0;
+    }
+    .hero .actions {
+        margin-top: 1rem;
+    }
+    .show-preview {
+        width: 100%;
+        padding: 20px;
+        border: var(--border);
+        border-radius: calc(var(--border-radius) + 6px);
+        background: var(--background-0);
+    }
+    .preview-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+    .preview-heading {
+        margin-bottom: 20px;
+    }
+    .preview-heading > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+    .preview-heading span,
+    .preview-caption {
+        color: var(--subtext-0);
+        font-size: 0.8rem;
+    }
+    .operator-timer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        margin-bottom: 20px;
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: color-mix(in srgb, var(--accent) 12%, var(--background-0));
+    }
+    .operator-timer > div {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+    .operator-timer span {
+        color: var(--subtext-0);
+        font-size: 0.75rem;
+    }
+    .operator-timer strong {
+        font-size: 0.85rem;
+    }
+    .operator-timer .timer-count {
+        text-align: right;
+    }
+    .operator-timer .timer-count strong {
+        font-size: clamp(1.4rem, 2.8vw, 2.2rem);
+        font-variant-numeric: tabular-nums;
+    }
+    .operator-timer[data-timer-state="normal"] .timer-count strong {
+        color: var(--success);
+    }
+    .operator-timer[data-timer-state="warning"] .timer-count strong {
+        color: var(--warning);
+    }
+    .operator-timer[data-timer-state="overtime"] .timer-count strong {
+        color: var(--danger);
+    }
+    .operator-timer .next-cue {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: baseline;
+        gap: 8px;
+        padding-top: 12px;
+        border-top: 1px solid var(--background-1);
+    }
+    .preview-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 0 2px 20px;
+    }
+    .preview-details > div {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+    .preview-details span {
+        color: var(--subtext-0);
+        font-size: 0.8rem;
+    }
+    .preview-details strong {
+        font-size: 0.9rem;
+        overflow-wrap: anywhere;
+    }
+    .preview-caption {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--background-1);
+        padding-top: 16px;
+    }
+    .preview-caption span,
+    .offline-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    .page-section .section-intro {
+        max-width: 850px;
+    }
+    .page-section .section-intro h2,
+    .getting-started h2 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 4.2rem);
+        line-height: 1.05;
+        letter-spacing: -0.055em;
+    }
+    .page-section .section-intro p {
+        max-width: 720px;
+        margin: 1.4rem auto 0;
+        line-height: 1.7;
+    }
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: min(1000px, 100%);
+    }
+    .feature {
+        max-width: unset !important;
+    }
+    .feature.wide {
+        grid-column: span 2;
+    }
+    .feature :global(.v-container) {
+        display: grid;
+        grid-template-areas: "icon" "title" "text";
+    }
+    .feature.wide :global(.v-container) {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas: "icon example" "title example" "text example";
+        column-gap: 20px;
+    }
+    .feature-icon {
+        grid-area: icon;
+        width: 48px;
+        height: 48px;
+        margin-bottom: auto;
+    }
+    .feature h3 {
+        grid-area: title;
+        margin: 0;
+    }
+    .feature p {
+        grid-area: text;
+    }
+    .feature-example {
+        grid-area: example;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .feature-example span {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--background-1);
+        border-radius: 13px;
+        padding: 10px;
+        font-size: 0.88rem;
+    }
+    .getting-started {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: min(1000px, 100%);
+    }
+    .steps-title {
+        grid-column: span 2;
+        align-self: center;
+    }
+    .steps-description {
+        margin: 0;
+        padding: 5px 10px;
+        color: var(--subtext-0);
+        line-height: 1.65;
+    }
+    .steps {
+        grid-column: span 3;
+        display: grid;
+        grid-template-columns: subgrid;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        counter-reset: step;
+    }
+    .steps li {
+        display: flex;
+        flex-direction: column;
+        border-top: 2px solid var(--background-1);
+        padding: 1.4rem 0.4rem 0;
+        counter-increment: step;
+    }
+    .steps li::before {
+        content: "0" counter(step);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+    }
+    .steps strong {
+        margin-top: 2rem;
+        font-size: 1.18rem;
+    }
+    .steps p {
+        margin: 0.5rem 0 0;
+        color: var(--subtext-0);
+        line-height: 1.5;
+    }
+    @media (max-width: 850px) {
+        :global(main.shows-connect-page) {
+            gap: 5rem;
+        }
+        .hero {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+        .hero-copy {
+            text-align: center;
+            padding-left: 0;
+        }
+        .wordmark,
+        .hero-tagline {
+            margin-inline: auto;
+        }
+        .hero .actions {
+            justify-content: center;
+        }
+        .show-preview {
+            max-width: 520px;
+            margin-inline: auto;
+        }
+        .feature-grid {
+            grid-template-columns: 1fr;
+        }
+        .feature.wide {
+            grid-column: auto;
+        }
+        .feature.wide :global(.v-container) {
+            grid-template-columns: 1fr;
+            grid-template-areas: "icon" "title" "text" "example";
+        }
+    }
+    @media (max-width: 650px) {
+        :global(main.shows-connect-page) {
+            gap: 4.5rem;
+        }
+        h1 {
+            font-size: clamp(2.8rem, 11vw, 4rem);
+        }
+        .getting-started,
+        .steps {
+            grid-template-columns: 1fr;
+        }
+        .steps-title,
+        .steps-description,
+        .steps {
+            grid-column: 1;
+        }
+        .steps li {
+            margin-top: 1rem;
+        }
+    }
+    @media (max-width: 430px) {
+        .show-preview {
+            padding: 15px;
+        }
+        .operator-timer {
+            gap: 6px;
+            padding: 12px;
+        }
+    }
+</style>
