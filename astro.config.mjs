@@ -12,6 +12,7 @@ export default defineConfig({
     output: "static",
     redirects: {
         "/house": "https://the-house-app.com",
+        "/faq": "https://help.origamisystems.org",
     },
     integrations: [vue(), sitemap(), mdx()],
     experimental: {
