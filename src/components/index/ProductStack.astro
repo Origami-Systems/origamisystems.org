@@ -40,7 +40,7 @@ const products = [
     },
     {
         name: "The Shows App",
-        description: "Rundowns, presentations, and cues for your show.",
+        description: "Run of Shows, presentations, and cues for your show.",
         href: "/shows",
         accent: "var(--shows-app)",
         light: showsLight,
@@ -52,35 +52,43 @@ const products = [
 ---
 
 <ul class="product-stack" aria-label="Our products">
-    {
-        products.map((product) => {
-            const Tag = product.href ? "a" : "div";
-            return (
-                <li style={`--accent: ${product.accent}`}>
-                    <Tag
-                        class="product"
-                        href={product.href}
-                        target={product.href?.startsWith("http") ? "_blank" : undefined}
-                        rel={product.href?.startsWith("http") ? "noopener noreferrer" : undefined}
-                    >
-                        <span class="app-icon">
-                            <Image src={product.light} alt="" class="icon-light" />
-                            <Image src={product.dark} alt="" class="icon-dark" />
-                        </span>
-                        <span class="text">
-                            <strong>{product.name}</strong>
-                            <small>{product.description}</small>
-                        </span>
-                        {product.soon ? (
-                            <Badge theme={product.theme}>Coming soon</Badge>
-                        ) : (
-                            <ArrowUpRight size={20} class="arrow" aria-hidden="true" />
-                        )}
-                    </Tag>
-                </li>
-            );
-        })
-    }
+    {products.map((product) => {
+        const Tag = product.href ? "a" : "div";
+        return (
+            <li style={`--accent: ${product.accent}`}>
+                <Tag
+                    class="product"
+                    href={product.href}
+                    target={
+                        product.href?.startsWith("http") ? "_blank" : undefined
+                    }
+                    rel={
+                        product.href?.startsWith("http")
+                            ? "noopener noreferrer"
+                            : undefined
+                    }
+                >
+                    <span class="app-icon">
+                        <Image src={product.light} alt="" class="icon-light" />
+                        <Image src={product.dark} alt="" class="icon-dark" />
+                    </span>
+                    <span class="text">
+                        <strong>{product.name}</strong>
+                        <small>{product.description}</small>
+                    </span>
+                    {product.soon ? (
+                        <Badge theme={product.theme}>Coming soon</Badge>
+                    ) : (
+                        <ArrowUpRight
+                            size={20}
+                            class="arrow"
+                            aria-hidden="true"
+                        />
+                    )}
+                </Tag>
+            </li>
+        );
+    })}
 </ul>
 
 <style>
