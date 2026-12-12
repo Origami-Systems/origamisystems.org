@@ -1,0 +1,45 @@
+---
+import { Image } from "astro:assets";
+import identityWordmarkDark from "@assets/icons/identity/dark/wordmark.png";
+import identityWordmarkLight from "@assets/icons/identity/light/wordmark.png";
+---
+
+<div class="logo theidentity">
+    <Image
+        src={identityWordmarkDark}
+        alt="Identity Logo"
+        class="icon icon-dark"
+    />
+    <Image
+        src={identityWordmarkLight}
+        alt="Identity Logo"
+        class="icon icon-light"
+    />
+</div>
+
+<style>
+    .logo {
+        user-select: none;
+
+        img {
+            height: auto;
+        }
+    }
+
+    .icon {
+        max-width: 450px;
+        width: 100%;
+    }
+
+    .icon-dark {
+        display: none;
+    }
+
+    :global(html.dark) .icon-light {
+        display: none;
+    }
+
+    :global(html.dark) .icon-dark {
+        display: inline;
+    }
+</style>

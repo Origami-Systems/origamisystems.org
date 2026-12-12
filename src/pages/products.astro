@@ -16,6 +16,7 @@ import {
     Megaphone,
     MonitorPlay,
     Palette,
+    ShieldCheck,
     Trophy,
     UsersRound,
     Hourglass,
@@ -246,6 +247,17 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                     when something goes wrong.
                 </p>
                 <a href="https://help.origamisystems.org" class="card-action" target="_blank" rel="noopener noreferrer"><AppSubmitButton client:only="vue">Visit The Help App</AppSubmitButton></a>
+            </Card>
+            <Card heading="h3">
+                <span slot="title" class="card-title-row">
+                    <span class="feature-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
+                    Identity
+                </span>
+                <p>
+                    Shared sign-in with passkeys, two-factor authentication,
+                    organization policies, and secure app sessions.
+                </p>
+                <a href="/identity" class="card-action"><AppSubmitButton client:only="vue">Learn About Identity</AppSubmitButton></a>
             </Card>
         </CardGrid>
     </section>
