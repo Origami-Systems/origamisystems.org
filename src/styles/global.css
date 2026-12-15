@@ -3,6 +3,14 @@
     --accent-dark: var(--origami-systems-dark);
 }
 
+img,
+svg,
+picture,
+video {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
 .ignore-div {
     display: contents;
 }

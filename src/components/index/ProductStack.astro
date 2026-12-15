@@ -14,7 +14,7 @@ import showsDark from "@assets/icons/shows/dark/rounded.png";
 const products = [
     {
         name: "The House App",
-        description: "Points, events, and announcements for house systems.",
+        description: "House points, events, and announcements.",
         href: "https://the-house-app.com",
         accent: "var(--house-app)",
         light: houseLight,
@@ -22,7 +22,7 @@ const products = [
     },
     {
         name: "The Signups App",
-        description: "Signup forms with slots, limits, and waitlists.",
+        description: "Signup slots, limits, and waitlists.",
         href: "/signups",
         accent: "var(--signups-app)",
         light: signupsLight,
@@ -40,7 +40,7 @@ const products = [
     },
     {
         name: "The Shows App",
-        description: "Run of Shows, presentations, and cues for your show.",
+        description: "Show schedules, slides, and live cues.",
         href: "/shows",
         accent: "var(--shows-app)",
         light: showsLight,
@@ -73,12 +73,17 @@ const products = [
                         <Image src={product.dark} alt="" class="icon-dark" />
                     </span>
                     <span class="text">
-                        <strong>{product.name}</strong>
+                        <span class="name">
+                            <strong>{product.name}</strong>
+                            {product.soon && (
+                                <span class="status">
+                                    <Badge {...{ theme: product.theme }}>Coming soon</Badge>
+                                </span>
+                            )}
+                        </span>
                         <small>{product.description}</small>
                     </span>
-                    {product.soon ? (
-                        <Badge theme={product.theme}>Coming soon</Badge>
-                    ) : (
+                    {!product.soon && (
                         <ArrowUpRight
                             size={20}
                             class="arrow"
@@ -93,6 +98,7 @@ const products = [
 
 <style>
     .product-stack {
+        container-type: inline-size;
         list-style: none;
         margin: 0;
         padding: 0;
@@ -105,6 +111,8 @@ const products = [
         display: flex;
         align-items: center;
         gap: 1rem;
+        min-height: 6rem;
+        box-sizing: border-box;
         padding: 1rem 1.2rem;
         border: var(--border);
         border-radius: var(--border-radius);
@@ -116,14 +124,14 @@ const products = [
             box-shadow var(--transition-time) ease,
             border-color var(--transition-time) ease;
     }
-    li:nth-child(2) .product {
-        margin-left: clamp(0px, 4vw, 40px);
+    .name {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
     }
-    li:nth-child(3) .product {
-        margin-left: clamp(0px, 8vw, 80px);
-    }
-    li:nth-child(4) .product {
-        margin-left: clamp(0px, 12vw, 120px);
+    .name :global(.label) {
+        color: var(--text-0);
     }
     a.product:hover,
     a.product:focus-visible {
@@ -169,21 +177,28 @@ const products = [
         flex-shrink: 0;
         color: var(--accent);
     }
-    @media (max-width: 850px) {
-        li .product {
-            margin-left: 0 !important;
+    @container (max-width: 460px) {
+        .product {
+            min-height: 5.5rem;
+            padding: 14px;
+            gap: 10px;
+        }
+        .app-icon {
+            width: 44px;
+            height: 44px;
+        }
+        .text strong {
+            font-size: 1.1rem;
         }
     }
-    @media (max-width: 480px) {
-        .product {
-            flex-wrap: wrap;
+    @container (max-width: 365px) {
+        .name {
+            display: contents;
         }
-        .text {
-            flex-basis: calc(100% - 56px - 1rem - 36px);
-        }
-        .product :global(.badge),
-        .product > :global(span:last-child:not(.text)) {
-            margin-left: calc(56px + 1rem);
+        .status {
+            order: 1;
+            align-self: flex-start;
+            margin-top: 4px;
         }
     }
 </style>

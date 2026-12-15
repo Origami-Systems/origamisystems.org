@@ -1,4 +1,5 @@
 ---
+import GettingStarted from "@/GettingStarted.astro";
 import { Image } from "astro:assets";
 import { AppSubmitButton, Badge, Card, CardGrid, LargeTitleText } from "@origami-systems/ui";
 import {
@@ -16,7 +17,7 @@ import {
     Megaphone,
     MonitorPlay,
     Palette,
-    ShieldCheck,
+    Swords,
     Trophy,
     UsersRound,
     Hourglass,
@@ -28,20 +29,22 @@ import TheHouseAppWordmark from "@/wordmarks/TheHouseAppWordmark.astro";
 import TheGradesAppWordmark from "@/wordmarks/TheGradesAppWordmark.astro";
 import TheSignupsAppWordmark from "@/wordmarks/TheSignupsAppWordmark.astro";
 import TheShowsAppWordmark from "@/wordmarks/TheShowsAppWordmark.astro";
+import identityLight from "@assets/icons/identity/light/rounded.png";
+import identityDark from "@assets/icons/identity/dark/rounded.png";
 import accountLight from "@assets/icons/account/light/rounded.png";
 import accountDark from "@assets/icons/account/dark/rounded.png";
 ---
 
 <MainLayout
     title="Products - Origami Systems"
-    description="The House App, The Signups App, The Shows App, and The Grades App: apps that each solve one problem well and share one Origami Systems account."
+    description="Compare Origami Systems apps for school house points, volunteer signups, live shows, and gradebooks. See which apps are available and what’s coming soon."
     mainClass="marketing products"
 >
     <section class="page-section header">
         <LargeTitleText>Products</LargeTitleText>
         <p class="lede">
-            Each app solves one problem well. Use one on its own or several
-            together with the same account.
+            Run a school house system or organize volunteer shifts today.
+            The Shows App and The Grades App are coming soon.
         </p>
     </section>
 
@@ -60,7 +63,7 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <AppSubmitButton theme="house" client:only="vue">
+                        <AppSubmitButton theme="house">
                             Visit the Website
                         </AppSubmitButton>
                     </a>
@@ -69,28 +72,35 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <AppSubmitButton client:only="vue">
+                        <AppSubmitButton>
                             Explore an Example
                         </AppSubmitButton>
+                    </a>
+                    <a href="https://the-house-app.com/who-its-for">
+                        <AppSubmitButton>Learn More</AppSubmitButton>
                     </a>
                 </div>
             </header>
             <ul class="features" aria-label="The House App features">
                 <li>
                     <Palette size={20} aria-hidden="true" />
-                    <span><strong>Your houses</strong> Names, colors, mottos, leaders, and as many houses as you need.</span>
+                    <span><strong><a class="text-link" href="https://the-house-app.com/features/members">Your houses</a></strong> Names, colors, mottos, leaders, and as many houses as you need.</span>
                 </li>
                 <li>
                     <Trophy size={20} aria-hidden="true" />
-                    <span><strong>Points and standings</strong> Award points as they are earned and show live results.</span>
+                    <span><strong><a class="text-link" href="https://the-house-app.com/features/points">Points and standings</a></strong> Award points as they are earned and show live results.</span>
+                </li>
+                <li>
+                    <Swords size={20} aria-hidden="true" />
+                    <span><strong><a class="text-link" href="https://the-house-app.com/features/games">Games and brackets</a></strong> Run competitions with live leaderboards or brackets.</span>
                 </li>
                 <li>
                     <Megaphone size={20} aria-hidden="true" />
-                    <span><strong>Announcements</strong> Send updates to everyone or just the people who need them.</span>
+                    <span><strong><a class="text-link" href="https://the-house-app.com/features/announcements">Announcements</a></strong> Send updates to everyone or just the people who need them.</span>
                 </li>
                 <li>
                     <CalendarDays size={20} aria-hidden="true" />
-                    <span><strong>Calendars</strong> Separate calendars for students, leaders, and staff.</span>
+                    <span><strong><a class="text-link" href="https://the-house-app.com/features/calendars">Calendars</a></strong> Separate calendars for students, leaders, and staff.</span>
                 </li>
             </ul>
         </article>
@@ -109,12 +119,12 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        <AppSubmitButton theme="signups" client:only="vue">
+                        <AppSubmitButton theme="signups">
                             Open The Signups App
                         </AppSubmitButton>
                     </a>
                     <a href="/signups">
-                        <AppSubmitButton client:only="vue">Learn More</AppSubmitButton>
+                        <AppSubmitButton>Learn More</AppSubmitButton>
                     </a>
                 </div>
             </header>
@@ -157,7 +167,7 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                 </p>
                 <div class="actions">
                     <a href="/shows">
-                        <AppSubmitButton client:only="vue">Learn More</AppSubmitButton>
+                        <AppSubmitButton>Learn More</AppSubmitButton>
                     </a>
                 </div>
             </header>
@@ -197,7 +207,7 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                     rest of our apps.
                 </p>
                 <div class="actions">
-                    <a href="/grades"><AppSubmitButton client:only="vue">Learn More</AppSubmitButton></a>
+                    <a href="/grades"><AppSubmitButton>Learn More</AppSubmitButton></a>
                 </div>
             </header>
             <ul class="features" aria-label="The Grades App plans">
@@ -232,13 +242,13 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
         </div>
         <CardGrid class="card-grid-wide" minWidth="300px">
             <Card heading="h3">
-                <span slot="title" class="card-title-row account-head"><Image src={accountLight} alt="" class="app-icon icon-light" />
+                <span slot="title" class="card-title-row app-head"><Image src={accountLight} alt="" class="app-icon icon-light" />
                     <Image src={accountDark} alt="" class="app-icon icon-dark" />Origami Systems Account</span>
                 <p>
                     One sign-in for every app, with passkeys, two-factor
                     authentication, and sessions that stay signed in.
                 </p>
-                <a href="https://account.origamisystems.org" class="card-action" target="_blank" rel="noopener noreferrer"><AppSubmitButton client:only="vue">Open your account</AppSubmitButton></a>
+                <a href="https://account.origamisystems.org" class="card-action" target="_blank" rel="noopener noreferrer"><AppSubmitButton>Open your account</AppSubmitButton></a>
             </Card>
             <Card heading="h3">
                 <span slot="title" class="card-title-row"><span class="feature-icon"><BookOpen size={22} aria-hidden="true" /></span>The Help App</span>
@@ -246,21 +256,27 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
                     Guides for every product, plus a direct way to contact us
                     when something goes wrong.
                 </p>
-                <a href="https://help.origamisystems.org" class="card-action" target="_blank" rel="noopener noreferrer"><AppSubmitButton client:only="vue">Visit The Help App</AppSubmitButton></a>
+                <a href="https://help.origamisystems.org" class="card-action" target="_blank" rel="noopener noreferrer"><AppSubmitButton>Visit The Help App</AppSubmitButton></a>
             </Card>
             <Card heading="h3">
-                <span slot="title" class="card-title-row">
-                    <span class="feature-icon"><ShieldCheck size={22} aria-hidden="true" /></span>
+                <span slot="title" class="card-title-row app-head">
+                    <Image src={identityLight} alt="" class="app-icon icon-light" />
+                    <Image src={identityDark} alt="" class="app-icon icon-dark" />
                     Identity
                 </span>
                 <p>
                     Shared sign-in with passkeys, two-factor authentication,
                     organization policies, and secure app sessions.
                 </p>
-                <a href="/identity" class="card-action"><AppSubmitButton client:only="vue">Learn About Identity</AppSubmitButton></a>
+                <a href="/identity" class="card-action"><AppSubmitButton>Learn About Identity</AppSubmitButton></a>
             </Card>
         </CardGrid>
     </section>
+
+    <GettingStarted>
+        <h3>Can I try an app first?</h3>
+        <p><a class="text-link" href="https://app.the-house-app.com/example">Explore an example school</a> with sample data in The House App.</p>
+    </GettingStarted>
 
     <section class="cta">
         <div class="cta-copy">
@@ -272,25 +288,22 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
         </div>
         <div class="actions">
             <a href="/contact">
-                <AppSubmitButton primary client:only="vue">Contact Us</AppSubmitButton>
+                <AppSubmitButton primary>Contact Us</AppSubmitButton>
             </a>
             <a href="/schools">
-                <AppSubmitButton client:only="vue">For Schools</AppSubmitButton>
+                <AppSubmitButton>For Schools</AppSubmitButton>
             </a>
         </div>
     </section>
 </MainLayout>
 
 <style>
-    .header {
-        gap: var(--space-control);
-    }
     .product-list {
         display: flex;
         flex-direction: column;
-        gap: var(--space-section);
+        gap: clamp(1.75rem, 3vw, 2.5rem);
         width: min(1000px, 100%);
-        margin-top: -3rem;
+        margin-top: -2rem;
     }
     .product {
         display: grid;
@@ -333,7 +346,7 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
         display: flex;
         flex-direction: column;
         justify-content: center;
-        gap: 1.1rem;
+        gap: 1.35rem;
     }
     .features li {
         display: flex;
@@ -351,25 +364,29 @@ import accountDark from "@assets/icons/account/dark/rounded.png";
     }
     .features strong {
         display: block;
+        margin-bottom: 0.25rem;
         color: var(--text-0);
         font-weight: var(--weight-label);
     }
-    .account-head {
+    .features .text-link {
+        text-decoration: none;
+    }
+    .app-head {
         display: flex;
         align-items: center;
         gap: var(--space-control);
     }
-    .account-head :global(.app-icon) {
+    .app-head :global(.app-icon) {
         width: 44px;
         height: 44px;
     }
-    .account-head :global(.icon-dark) {
+    .app-head :global(.icon-dark) {
         display: none;
     }
-    :global(html.dark) .account-head :global(.icon-light) {
+    :global(html.dark) .app-head :global(.icon-light) {
         display: none;
     }
-    :global(html.dark) .account-head :global(.icon-dark) {
+    :global(html.dark) .app-head :global(.icon-dark) {
         display: block;
     }
     @media (max-width: 800px) {

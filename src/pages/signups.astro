@@ -1,4 +1,5 @@
 ---
+import GettingStarted from "@/GettingStarted.astro";
 import { AppSubmitButton, Card } from "@origami-systems/ui";
 import {
     CalendarClock,
@@ -8,6 +9,7 @@ import {
     Link2,
     UsersRound,
 } from "@lucide/astro";
+import GuideLinks from "@/guides/GuideLinks.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheSignupsAppWordmark from "@/wordmarks/TheSignupsAppWordmark.astro";
 import SignupPreview from "~/components/signups/SignupPreview.astro";
@@ -69,12 +71,12 @@ const features = [
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <AppSubmitButton theme="signups" primary client:only="vue">
+                    <AppSubmitButton theme="signups" primary>
                         Open The Signups App
                     </AppSubmitButton>
                 </a>
                 <a href="/contact">
-                    <AppSubmitButton client:only="vue">
+                    <AppSubmitButton>
                         Talk to Us
                     </AppSubmitButton>
                 </a>
@@ -87,12 +89,7 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>Everyone knows where they're needed.</h2>
-            <p>
-                Volunteer shifts, parent conferences, potlucks, and practice
-                schedules all come down to the same thing: who is doing what,
-                and when. The Signups App keeps that in one clear place for
-                organizers and participants.
-            </p>
+            <p>See who’s signed up and which slots are still open for volunteer shifts, parent conferences, or practices.</p>
         </div>
     </section>
 
@@ -137,36 +134,14 @@ const features = [
         ))}
     </section>
 
-    <section class="getting-started">
-        <div class="steps-title">
-            <h2>Ready in three steps.</h2>
-        </div>
-        <p class="steps-description">
-            Create a signup, add the details, and share it with your community.
-        </p>
-        <ol class="steps">
-            <li>
-                <strong>Create a form</strong>
-                <p>Name your event and add the details people need.</p>
-            </li>
-            <li>
-                <strong>Add your slots</strong>
-                <p>Set times, places, and how many people each slot needs.</p>
-            </li>
-            <li>
-                <strong>Share the link</strong>
-                <p>Send it out and watch the spots fill up.</p>
-            </li>
-        </ol>
-    </section>
+    <GettingStarted />
+
+    <GuideLinks app="signups" />
 
     <section class="cta">
         <div class="cta-copy">
             <h2>Start your first signup.</h2>
-            <p>
-                Sign in with your Origami Systems account to create a form, or
-                read the guides to see how it works.
-            </p>
+            <p>Sign in with your Origami Systems account to create a form.</p>
         </div>
         <div class="actions">
             <a
@@ -174,7 +149,7 @@ const features = [
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <AppSubmitButton theme="signups" primary client:only="vue">
+                <AppSubmitButton theme="signups" primary>
                     Open The Signups App
                 </AppSubmitButton>
             </a>
@@ -183,7 +158,7 @@ const features = [
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <AppSubmitButton client:only="vue">
+                <AppSubmitButton>
                     Read the Guides
                 </AppSubmitButton>
             </a>
@@ -214,8 +189,8 @@ const features = [
     h1 {
         margin: 0;
         font-size: clamp(3.4rem, 7vw, 6.2rem);
-        letter-spacing: -5px;
-        line-height: 0.92;
+        letter-spacing: -0.055em;
+        line-height: 1.06;
     }
     .hero-tagline {
         margin: 1.1rem 0 0;
@@ -230,22 +205,21 @@ const features = [
     .page-section .section-intro {
         max-width: 850px;
     }
-    .page-section .section-intro h2,
-    .getting-started h2 {
+    .page-section .section-intro h2 {
         margin: 0;
         font-size: clamp(2.2rem, 5vw, 4.2rem);
-        line-height: 1.05;
+        line-height: 1.1;
         letter-spacing: -0.055em;
     }
     .page-section .section-intro p {
         max-width: 720px;
-        margin: 1.4rem auto 0;
+        margin: 0 auto;
         line-height: 1.7;
     }
     .feature-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: var(--marketing-grid-gap);
         width: min(1000px, 100%);
     }
     .feature {
@@ -292,54 +266,6 @@ const features = [
         padding: 10px;
         font-size: 0.88rem;
     }
-    .getting-started {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        width: min(1000px, 100%);
-    }
-    .steps-title {
-        grid-column: span 2;
-        align-self: center;
-    }
-    .steps-description {
-        margin: 0;
-        padding: 5px 10px;
-        color: var(--subtext-0);
-        line-height: 1.65;
-    }
-    .steps {
-        grid-column: span 3;
-        display: grid;
-        grid-template-columns: subgrid;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        counter-reset: step;
-    }
-    .steps li {
-        display: flex;
-        flex-direction: column;
-        border-top: 2px solid var(--background-1);
-        padding: 1.4rem 0.4rem 0;
-        counter-increment: step;
-    }
-    .steps li::before {
-        content: "0" counter(step);
-        color: var(--accent);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-    }
-    .steps strong {
-        margin-top: 2rem;
-        font-size: 1.18rem;
-    }
-    .steps p {
-        margin: 0.5rem 0 0;
-        color: var(--subtext-0);
-        line-height: 1.5;
-    }
     @media (max-width: 850px) {
         :global(main.signups-page) {
             gap: 5rem;
@@ -379,19 +305,7 @@ const features = [
             gap: 4.5rem;
         }
         h1 {
-            font-size: clamp(3.2rem, 16vw, 4.8rem);
-        }
-        .getting-started,
-        .steps {
-            grid-template-columns: 1fr;
-        }
-        .steps-title,
-        .steps-description,
-        .steps {
-            grid-column: 1;
-        }
-        .steps li {
-            margin-top: 1rem;
+            font-size: clamp(2.75rem, 14vw, 4.8rem);
         }
     }
 </style>

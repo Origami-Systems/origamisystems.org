@@ -1,0 +1,70 @@
+---
+import { AppSubmitButton, Card, CardGrid, LargeTitleText } from "@origami-systems/ui";
+import MainLayout from "~/layouts/MainLayout.astro";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import type { GuideIcon as IconName } from "~/utils/appGuides";
+
+const apps = {
+    house: { name: "The House App", href: "https://the-house-app.com/who-its-for", accent: "var(--house-app)" },
+    signups: { name: "The Signups App", href: "/signups", accent: "var(--signups-app)" },
+    shows: { name: "The Shows App", href: "/shows", accent: "var(--shows-app)" },
+    identity: { name: "Identity", href: "/identity", accent: "var(--origami-systems)" },
+};
+
+interface Props {
+    title: string;
+    description: string;
+    heading: string;
+    examples: { app: keyof typeof apps; icon: IconName; title: string; text: string }[];
+    scenario: string;
+}
+
+const { title, description, heading, examples, scenario } = Astro.props;
+---
+
+<MainLayout title={`${title} - Origami Systems`} description={description} mainClass="marketing">
+    <header class="page-section">
+        <LargeTitleText>{title}</LargeTitleText>
+        <p class="lede">{description}</p>
+        <div class="actions">
+            <a href="/contact"><AppSubmitButton primary client:load>Talk to Us</AppSubmitButton></a>
+            <a href="/products"><AppSubmitButton client:load>Explore Our Apps</AppSubmitButton></a>
+        </div>
+    </header>
+
+    <section class="page-section">
+        <div class="section-intro"><h2>{heading}</h2></div>
+        <CardGrid class="card-grid-wide" minWidth="360px">
+            {examples.map(({ app, icon, title, text }) => (
+                <Card heading="h3" style={`--accent: ${apps[app].accent}`}>
+                    <span slot="title" class="card-title-row">
+                        <span class="feature-icon"><GuideIcon name={icon} size={22} /></span>
+                        {title}
+                    </span>
+                    <p>{text}</p>
+                    <a href={apps[app].href} class="text-link card-link">Learn about {apps[app].name}</a>
+                </Card>
+            ))}
+        </CardGrid>
+    </section>
+
+    <section class="cta">
+        <div class="cta-copy">
+            <h2>{scenario}</h2>
+            <p><slot /></p>
+        </div>
+        <div class="actions">
+            <a href="/contact"><AppSubmitButton primary client:load>Contact Us</AppSubmitButton></a>
+        </div>
+    </section>
+</MainLayout>
+
+<style>
+    header :global(.large-title) {
+        margin: 0;
+        font-size: clamp(2rem, 10vw, 6rem);
+    }
+    .lede {
+        max-width: 640px;
+    }
+</style>

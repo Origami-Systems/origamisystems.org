@@ -58,7 +58,7 @@ const features = [
             <div class="actions">
                 <p class="coming-soon">Coming soon</p>
                 <a href="/contact">
-                    <AppSubmitButton client:only="vue">
+                    <AppSubmitButton>
                         Talk to Us
                     </AppSubmitButton>
                 </a>
@@ -90,12 +90,7 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>School information in one place.</h2>
-            <p>
-                The Grades App is being built for the work teachers, students,
-                and families do throughout the school year. It will bring
-                classwork and school records together with the rest of the
-                Origami Systems apps.
-            </p>
+            <p>Teachers, students, and families will be able to check classwork and school records alongside their other Origami Systems apps.</p>
         </div>
     </section>
 
@@ -116,14 +111,11 @@ const features = [
     <section class="cta">
         <div class="cta-copy">
             <h2>The Grades App is coming soon.</h2>
-            <p>
-                Have a question or want to tell us what your school needs? We'd
-                like to hear from you.
-            </p>
+            <p>Tell us what your school needs.</p>
         </div>
         <div class="actions">
             <a href="/contact">
-                <AppSubmitButton client:only="vue">Talk to Us</AppSubmitButton>
+                <AppSubmitButton>Talk to Us</AppSubmitButton>
             </a>
         </div>
     </section>
@@ -153,7 +145,7 @@ const features = [
         margin: 0;
         font-size: clamp(3.4rem, 7vw, 6.2rem);
         letter-spacing: -0.055em;
-        line-height: 0.92;
+        line-height: 1.06;
     }
     .hero-tagline {
         margin: 1.1rem 0 0;
@@ -218,7 +210,7 @@ const features = [
     .features {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: var(--marketing-grid-gap);
         width: min(1000px, 100%);
     }
     .feature {

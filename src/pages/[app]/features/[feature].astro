@@ -1,0 +1,166 @@
+---
+import { AppSubmitButton } from "@origami-systems/ui";
+import GuideHeader from "@/guides/GuideHeader.astro";
+import MainLayout from "~/layouts/MainLayout.astro";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import { appGuides, type AppGuide, type Feature } from "~/utils/appGuides";
+
+export function getStaticPaths() {
+    return appGuides.flatMap((guide) =>
+        guide.features.map((feature) => ({
+            params: { app: guide.id, feature: feature.slug },
+            props: { guide, feature },
+        })),
+    );
+}
+
+const { guide, feature } = Astro.props as { guide: AppGuide; feature: Feature };
+const others = guide.features.filter((f) => f.slug !== feature.slug);
+---
+
+<MainLayout
+    title={`${feature.title} - ${guide.name} - Origami Systems`}
+    description={guide.soon ? `${guide.name} is coming soon. ${feature.summary}` : `${guide.name} — ${feature.summary}`}
+    image={guide.image}
+    imageAlt={`${guide.name} icon`}
+    mainClass="marketing guide-page"
+>
+    <GuideHeader guide={guide} feature={feature} />
+
+    <article class="page-section detail" style={`--accent: ${guide.accent}`}>
+        {feature.sections.map((section) => (
+            <section>
+                <h2>{section.heading}</h2>
+                <p>{section.body}</p>
+                {section.points && (
+                    <ul>{section.points.map((point) => <li>{point}</li>)}</ul>
+                )}
+            </section>
+        ))}
+    </article>
+
+    <section class="page-section" style={`--accent: ${guide.accent}`}>
+        <div class="section-intro">
+            <h2>More in {guide.name}.</h2>
+        </div>
+        <ul class="more">
+            {others.map((other) => (
+                <li>
+                    <a href={`/${guide.id}/features/${other.slug}`}>
+                        <span class="feature-icon"><GuideIcon name={other.icon} size={20} /></span>
+                        <strong>{other.title}</strong>
+                    </a>
+                </li>
+            ))}
+            <li>
+                <a href={`/${guide.id}/who-its-for`}>
+                    <span class="feature-icon"><GuideIcon name="users" size={20} /></span>
+                    <strong>Who it's for</strong>
+                </a>
+            </li>
+        </ul>
+    </section>
+
+    <section class="cta" style={`--accent: ${guide.accent}`}>
+        <div class="cta-copy">
+            <h2>{guide.soon ? "Want to know when it's ready?" : "Try it yourself."}</h2>
+            <p>
+                {guide.soon
+                    ? "Tell us about your events and we will keep you posted."
+                    : "Sign in with your Origami Systems account, or read the guides in The Help App."}
+            </p>
+        </div>
+        <div class="actions">
+            {guide.openHref && (
+                <a href={guide.openHref} target="_blank" rel="noopener noreferrer">
+                    <AppSubmitButton theme={guide.id} primary>
+                        Open {guide.name}
+                    </AppSubmitButton>
+                </a>
+            )}
+            <a href={guide.soon ? "/contact" : "https://help.origamisystems.org"} {...(guide.soon ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                <AppSubmitButton>
+                    {guide.soon ? "Talk to Us" : "Read the Guides"}
+                </AppSubmitButton>
+            </a>
+        </div>
+    </section>
+</MainLayout>
+
+<style>
+    .detail {
+        gap: 0;
+    }
+    .detail section {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 0.6rem 3rem;
+        border-top: 2px solid var(--background-1);
+        padding: clamp(1.25rem, 3vw, 2rem) 0;
+    }
+    .detail section:last-child {
+        padding-bottom: 0;
+    }
+    .detail h2 {
+        margin: 0;
+        color: var(--text-0);
+        font-size: 1.4rem;
+        line-height: 1.25;
+    }
+    .detail p,
+    .detail ul {
+        grid-column: 2;
+        margin: 0;
+        color: var(--text-1);
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+    .detail ul {
+        padding-left: 1.2rem;
+        color: var(--subtext-0);
+    }
+    .more {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--marketing-grid-gap);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .more li {
+        flex: 1 1 17rem;
+    }
+    .more:has(> li:nth-child(4):last-child) li {
+        flex-basis: max(45%, 18rem);
+    }
+    .more a {
+        height: 100%;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: var(--space-control);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: var(--card-background);
+        padding: 10px 16px 10px 10px;
+        color: inherit;
+        text-decoration: none;
+    }
+    .more a:is(:hover, :focus-visible) {
+        border-color: var(--accent);
+    }
+    .more .feature-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+    @media (max-width: 700px) {
+        .detail section {
+            grid-template-columns: 1fr;
+        }
+        .detail p,
+        .detail ul {
+            grid-column: 1;
+        }
+    }
+</style>

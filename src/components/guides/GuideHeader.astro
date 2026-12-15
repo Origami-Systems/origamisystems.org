@@ -1,0 +1,83 @@
+---
+import { ArrowUpRight, ChevronRight } from "@lucide/astro";
+import { Badge, LargeTitleText } from "@origami-systems/ui";
+import type { AppGuide, Feature } from "~/utils/appGuides";
+import GuideIcon from "./GuideIcon.astro";
+
+interface Props {
+    guide: AppGuide;
+    feature?: Feature;
+}
+
+const { guide, feature } = Astro.props;
+const Arrow = guide.homeExternal ? ArrowUpRight : ChevronRight;
+---
+
+<header class="page-section" style={`--accent: ${guide.accent}`}>
+    <div class="product">
+        <a href={guide.homeHref} {...(guide.homeExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+            {["light", "dark"].map((mode) => (
+                <img class={mode + "-icon"} src={`/icons/${guide.id}/${mode}/icon.svg`} width="32" height="32" alt="" />
+            ))}
+            {guide.name}
+            <Arrow size={18} aria-hidden="true" />
+        </a>
+        {guide.soon && <Badge>Coming soon</Badge>}
+    </div>
+    <LargeTitleText>{feature?.title ?? guide.whoHeading}</LargeTitleText>
+    <div class="summary">
+        {feature && <span class="feature-icon"><GuideIcon name={feature.icon} /></span>}
+        <p class="lede">{feature?.summary ?? guide.whoLede}</p>
+    </div>
+    {feature && guide.soon && (
+        <p class="note">
+            {guide.name} is still in development. Details here describe how it is planned to work and may change.
+        </p>
+    )}
+</header>
+
+<style>
+    header {
+        gap: 1rem;
+    }
+    .product, a, .summary {
+        display: flex;
+        align-items: center;
+        gap: var(--space-control);
+    }
+    .product {
+        flex-wrap: wrap;
+    }
+    a {
+        color: var(--text-0);
+        font-weight: var(--weight-heading);
+        text-decoration: none;
+    }
+    a:hover, a:focus-visible {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .product :global(.label) {
+        color: var(--text-0);
+    }
+    .dark-icon, :global(html.dark) .light-icon {
+        display: none;
+    }
+    :global(html.dark) .dark-icon {
+        display: block;
+    }
+    header :global(.large-title) {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 4.75rem);
+        overflow-wrap: anywhere;
+    }
+    .lede {
+        max-width: 65ch;
+    }
+    .note {
+        margin: 0;
+        color: var(--subtext-0);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+</style>

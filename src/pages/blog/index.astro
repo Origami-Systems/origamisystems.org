@@ -18,7 +18,7 @@ const posts = (await getCollection("blog"))
         {
             posts.map(({ data }) => (
                 <article class="ignore-div">
-                    <a href={`/blog/${data.slug}`} class="link">
+                    <a href={`/blog/${data.slug}/`} class="link">
                         <div class="item">
                             <div class="item-heading">
                                 <span class="item-icon">

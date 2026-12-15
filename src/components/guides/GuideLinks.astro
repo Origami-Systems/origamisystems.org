@@ -1,0 +1,63 @@
+---
+import GuideIcon from "@/guides/GuideIcon.astro";
+import { getGuide } from "~/utils/appGuides";
+
+const guide = getGuide(Astro.props.app as string)!;
+---
+
+<section class="page-section guide-links" style={`--accent: ${guide.accent}`}>
+    <div class="section-intro centered">
+        <h2>Explore {guide.name}</h2>
+    </div>
+    <ul>
+        <li>
+            <a href={`/${guide.id}/who-its-for`}>
+                <span class="feature-icon"><GuideIcon name="users" size={20} /></span>
+                <strong>Who it's for</strong>
+            </a>
+        </li>
+        {guide.features.map((f) => (
+            <li>
+                <a href={`/${guide.id}/features/${f.slug}`}>
+                    <span class="feature-icon"><GuideIcon name={f.icon} size={20} /></span>
+                    <strong>{f.title}</strong>
+                </a>
+            </li>
+        ))}
+    </ul>
+</section>
+
+<style>
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--marketing-grid-gap);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    li {
+        flex: 1 1 17rem;
+    }
+    ul a {
+        box-sizing: border-box;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        gap: var(--space-control);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        background: var(--card-background);
+        padding: 10px 16px 10px 10px;
+        color: inherit;
+        text-decoration: none;
+    }
+    ul a:is(:hover, :focus-visible) {
+        border-color: var(--accent);
+    }
+    .guide-links .feature-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+    }
+</style>

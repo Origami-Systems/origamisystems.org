@@ -1,0 +1,69 @@
+<section class="page-section questions">
+    <div class="section-intro">
+        <h2>Before you get started</h2>
+    </div>
+    <div class="answers">
+        {Astro.slots.has("default") && <div class="answer"><slot /></div>}
+        <div class="answer">
+            <h3>Do volunteers need an account?</h3>
+            <p>
+                In The Signups App, turn on “Allow signups without an account”
+                so volunteers can join with just their name and email address.
+            </p>
+        </div>
+        <div class="answer">
+            <h3>How much does it cost?</h3>
+            <p>
+                <a class="text-link" href="/contact">Ask us about pricing</a>.
+                Tell us which app you need and how many people will use it.
+            </p>
+        </div>
+        <div class="answer">
+            <h3>Where can I get help?</h3>
+            <p>
+                <a class="text-link" href="https://help.origamisystems.org">Browse setup guides</a>{" "}
+                or <a class="text-link" href="/contact">contact our team</a>.
+            </p>
+        </div>
+        <div class="answer">
+            <h3>How is my information used?</h3>
+            <p>
+                Our <a class="text-link" href="/privacy">privacy policy</a>{" "}
+                explains what we collect and how we use it.
+            </p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .questions h2 {
+        font-size: clamp(2rem, 4vw, 2.75rem);
+    }
+    .answer {
+        display: grid;
+        grid-template-columns: 2fr 3fr;
+        gap: 2rem;
+        padding-block: 1.4rem;
+        border-top: var(--divider-thin);
+    }
+    .answer:last-child {
+        padding-bottom: 0;
+    }
+    .answer :global(h3) {
+        margin: 0;
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+    .answer :global(p) {
+        margin: 0;
+        color: var(--subtext-0);
+        line-height: 1.6;
+    }
+    @media (max-width: 760px) {
+        .answer {
+            grid-template-columns: 1fr;
+            gap: 0.4rem;
+            padding-block: 1.1rem;
+        }
+    }
+</style>

@@ -1,152 +1,367 @@
 ---
-import { Image } from "astro:assets";
-import SideBarGroup from "@/navigation/SideBarGroup.vue";
+import { AppSubmitButton } from "@origami-systems/ui";
+import { Menu, ChevronDown } from "@lucide/astro";
 import LocalSwitchThemes from "@/LocalSwitchThemes.vue";
-import TitleBarItem from "./TitleBarItem.vue";
-import faviconDark from "@assets/icons/dark/favicon.svg";
-import faviconLight from "@assets/icons/light/favicon.svg";
+import GuideIcon from "@/guides/GuideIcon.astro";
+import { products } from "~/utils/products";
+import { getGuide } from "~/utils/appGuides";
+
+const current = Astro.url.pathname.replace(/\/$/, "");
+const [appId, ...rest] = current.split("/").filter(Boolean);
+// /shows stays on the normal bar; /shows/anything gets the app bar.
+const guide = rest.length ? getGuide(appId) : undefined;
+
+const audiences = [
+    { name: "Schools", path: "/schools", icon: "school" },
+    { name: "Churches", path: "/churches", icon: "church" },
+    { name: "Organizations", path: "/organizations", icon: "building" },
+] as const;
+const links = [
+    ["About", "/about"],
+    ["Blog", "/blog"],
+    ["Contact", "/contact"],
+];
+const menuId = guide ? "feature-menu" : "product-menu";
+const external = (href: string) =>
+    href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 ---
 
-<nav id="title-bar">
-    <div class="left-controls">
-        <a href="/" class="icon-link">
-            <Image
-                src={faviconDark}
-                alt="Logo"
-                class="icon icon-dark"
-                width="30"
-            />
-            <Image
-                src={faviconLight}
-                alt="Logo"
-                class="icon icon-light"
-                width="30"
-            />
-        </a>
-
-        <div class="tabs">
-            <TitleBarItem
-                id="tb-home"
-                to="/"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                Home
-            </TitleBarItem>
-            <TitleBarItem
-                id="tb-products"
-                to="/products"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                Products
-            </TitleBarItem>
-            <TitleBarItem
-                id="tb-about"
-                to="/about"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                About
-            </TitleBarItem>
-            <TitleBarItem
-                id="tb-bugs"
-                to="/bugs-tracker"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                Bugs Tracker
-            </TitleBarItem>
-            <TitleBarItem
-                id="tb-blog"
-                to="/blog"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                Blog
-            </TitleBarItem>
-            <TitleBarItem
-                id="tb-contact"
-                to="/contact"
-                data-astro-prefetch
-                client:only="vue"
-            >
-                Contact
-            </TitleBarItem>
+<nav
+    id="title-bar"
+    aria-label="Main"
+    class:list={{ "app-mode": guide }}
+    style={guide && `--accent: ${guide.accent}`}
+>
+    <a href="/" aria-label="Origami Systems home">
+        <img src="/favicon.svg" width="32" height="32" alt="" />
+    </a>
+    <div class="desktop" data-hover-menu={menuId}>
+        <AppSubmitButton
+            client:load
+            {...{ quiet: true, type: "button", popovertarget: menuId }}
+        >
+            {guide ? "Features" : "Products"} <ChevronDown size={17} />
+        </AppSubmitButton>
+    </div>
+    {!guide && (
+        <div class="desktop">
+            <div data-hover-menu="audience-menu">
+                <AppSubmitButton
+                    client:load
+                    {...{ quiet: true, type: "button", popovertarget: "audience-menu" }}
+                >
+                    Who We Serve <ChevronDown size={17} />
+                </AppSubmitButton>
+            </div>
+            {links.map(([name, path]) => (
+                <a href={path} aria-current={current === path ? "page" : undefined}>
+                    {name}
+                </a>
+            ))}
         </div>
+    )}
+    <a class="signin" href="https://account.origamisystems.org">
+        Sign In
+    </a>
+    <LocalSwitchThemes client:only="vue" />
+    <div class="mobile">
+        <AppSubmitButton
+            client:load
+            {...{ quiet: true, type: "button", popovertarget: "mobile-menu" }}
+            aria-label="Menu"
+        >
+            <Menu />
+        </AppSubmitButton>
     </div>
-    <div class="right-controls">
-        <LocalSwitchThemes client:only="vue" />
-    </div>
+    {!guide && (
+        <div id="audience-menu" popover="auto">
+            {audiences.map(({ name, path, icon }) => (
+                <a href={path} aria-current={current === path ? "page" : undefined}>
+                    <GuideIcon name={icon} size={20} />
+                    {name}
+                </a>
+            ))}
+        </div>
+    )}
+    {[menuId, "mobile-menu"].map((id) =>
+        guide ? (
+            <div id={id} popover="auto">
+                {id === "mobile-menu" && (
+                    <a href={guide.homeHref} {...external(guide.homeHref)}>{guide.name}</a>
+                )}
+                {guide.features.map((f) => {
+                    const href = `/${guide.id}/features/${f.slug}`;
+                    return (
+                        <a href={href} aria-current={current === href ? "page" : undefined}>
+                            <span class="feature-icon"><GuideIcon name={f.icon} size={20} /></span>
+                            <span>
+                                {f.title}
+                                <small class="description">{f.summary}</small>
+                            </span>
+                        </a>
+                    );
+                })}
+                <a href="/products" class="all-apps">All Origami Systems apps</a>
+            </div>
+        ) : (
+            <div id={id} popover="auto">
+                <a href="/products">Explore Our Apps</a>
+                {products.map((app) => (
+                    <a href={app.href}>
+                        {["light", "dark"].map((mode) => (
+                            <img
+                                class={mode + "-icon"}
+                                src={`/icons/${app.id}/${mode}/icon@2x.png`}
+                                width="40"
+                                height="40"
+                                alt=""
+                            />
+                        ))}
+                        <span>
+                            The {app.name} App{" "}
+                            {app.soon && <small>· Coming soon</small>}
+                            <small class="description">{app.description}</small>
+                        </span>
+                    </a>
+                ))}
+                {id === "mobile-menu" && (
+                    <>
+                        <h3>Who We Serve</h3>
+                        {audiences.map(({ name, path, icon }) => (
+                            <a href={path} aria-current={current === path ? "page" : undefined}>
+                                <GuideIcon name={icon} size={20} />
+                                {name}
+                            </a>
+                        ))}
+                    </>
+                )}
+                {id === "mobile-menu" &&
+                    links.map(([name, path]) => <a href={path}>{name}</a>)}
+            </div>
+        ),
+    )}
 </nav>
-<div class="sidebar">
-    <SideBarGroup client:only="vue" />
-</div>
+<script>
+    for (const menu of document.querySelectorAll<HTMLElement>("#title-bar [popover]")) {
+        let lastY = 0;
+        const closeOnScroll = () => {
+            const y = window.scrollY;
+            if (y > lastY && menu.matches(":popover-open")) menu.hidePopover();
+            lastY = y;
+        };
+        menu.addEventListener("toggle", () => {
+            if (menu.matches(":popover-open")) {
+                lastY = window.scrollY;
+                window.addEventListener("scroll", closeOnScroll, { passive: true });
+            } else {
+                window.removeEventListener("scroll", closeOnScroll);
+            }
+        });
+    }
 
-<style is:global>
+    if (matchMedia("(hover: hover)").matches) {
+        for (const trigger of document.querySelectorAll<HTMLElement>("[data-hover-menu]")) {
+            const menu = document.getElementById(trigger.dataset.hoverMenu!);
+            if (!menu) continue;
+            let closeTimer: number | undefined;
+            let fromHover = false;
+            const open = () => {
+                clearTimeout(closeTimer);
+                if (!menu.matches(":popover-open")) {
+                    menu.showPopover();
+                    fromHover = true;
+                }
+            };
+            const close = () => {
+                if (!fromHover) return;
+                closeTimer = window.setTimeout(() => {
+                    menu.hidePopover();
+                    fromHover = false;
+                }, 200);
+            };
+            for (const el of [trigger, menu]) {
+                el.addEventListener("mouseenter", open);
+                el.addEventListener("mouseleave", close);
+            }
+            // A click after hovering keeps the menu open instead of toggling it shut.
+            trigger.addEventListener(
+                "click",
+                (e) => {
+                    if (fromHover && menu.matches(":popover-open")) {
+                        e.preventDefault();
+                        fromHover = false;
+                    }
+                },
+                true,
+            );
+            menu.addEventListener("toggle", (e) => {
+                if ((e as ToggleEvent).newState === "closed") fromHover = false;
+            });
+        }
+    }
+</script>
+<style>
+    nav,
+    .desktop,
+    a {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+    }
     #title-bar {
         position: relative;
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-
         height: var(--title-bar-height);
-        padding-top: 0;
-
-        background-color: var(--background-0);
+        padding: 0 clamp(10px, 2vw, 32px);
         border-bottom: var(--divider-thin);
-        z-index: 999;
-        transition: var(--transitions);
+        font-size: 1.1rem;
+        font-weight: 700;
     }
-
-    #title-bar .left-controls,
-    #title-bar .right-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
+    #title-bar :global(button[popovertarget]) {
+        border: none;
+        font: inherit;
+        background: transparent;
     }
-
-    #title-bar .left-controls {
-        padding-left: 20px;
+    #title-bar :global(button[popovertarget]),
+    a {
+        color: var(--text-0);
+        text-decoration: none;
+        padding: 8px;
+        border-radius: var(--border-radius);
     }
-
-    #title-bar .right-controls {
-        padding-right: 20px;
+    #title-bar :global(button[popovertarget]:hover),
+    a:hover,
+    [aria-current] {
+        background: var(--background-1);
     }
-
-    #title-bar .tabs {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
+    .app-mode [aria-current] {
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
     }
-
-    @media (max-width: 900px) {
-        nav#title-bar .tabs {
-            display: none;
+    .feature-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: var(--accent);
+        background: color-mix(in srgb, var(--accent) 14%, transparent);
+    }
+    .all-apps {
+        margin-top: 6px;
+        color: var(--subtext-0);
+    }
+    .signin {
+        margin-left: auto;
+        white-space: nowrap;
+    }
+    [popover] {
+        inset: calc(var(--title-bar-height) + 4px) auto auto
+            clamp(16px, 6vw, 100px);
+        margin: 0;
+        background: var(--background-0);
+        border: var(--border);
+        border-radius: var(--border-radius);
+        padding: 10px;
+        width: min(385px, 96vw);
+        max-height: calc(100dvh - var(--title-bar-height) - 14px);
+        overflow: auto;
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+        transform-origin: top left;
+        transition:
+            opacity 0.18s ease,
+            transform 0.18s ease,
+            overlay 0.18s allow-discrete,
+            display 0.18s allow-discrete;
+    }
+    [data-hover-menu="audience-menu"] {
+        anchor-name: --audience-trigger;
+    }
+    #audience-menu {
+        width: 230px;
+        left: 210px;
+        position-anchor: --audience-trigger;
+        left: anchor(left, 210px);
+    }
+    #mobile-menu h3 {
+        margin: 8px 12px 0;
+        border-top: var(--divider-thin);
+        padding-top: 16px;
+        font-size: 1rem;
+        color: var(--subtext-0);
+    }
+    [popover]:popover-open {
+        opacity: 1;
+        transform: none;
+    }
+    @starting-style {
+        [popover]:popover-open {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.98);
         }
     }
-
-    @media (min-width: 901px) {
-        .sidebar {
-            display: none;
+    [popover] img {
+        flex-shrink: 0;
+        object-fit: contain;
+    }
+    [popover] a {
+        padding: 12px;
+        font-size: 1rem;
+    }
+    [popover]:popover-open a {
+        animation: item-in 0.25s ease backwards;
+    }
+    [popover]:popover-open a:nth-child(2) { animation-delay: 30ms; }
+    [popover]:popover-open a:nth-child(3) { animation-delay: 60ms; }
+    [popover]:popover-open a:nth-child(4) { animation-delay: 90ms; }
+    [popover]:popover-open a:nth-child(5) { animation-delay: 120ms; }
+    @keyframes item-in {
+        from {
+            opacity: 0;
+            transform: translateY(-6px);
         }
     }
-
-    #title-bar .icon {
-        user-select: none;
-        vertical-align: middle;
+    @media (prefers-reduced-motion: reduce) {
+        [popover],
+        [popover] a {
+            transition: none;
+            animation: none !important;
+        }
     }
-
-    #title-bar .icon-dark {
+    small {
+        font-size: 0.85rem;
+        color: var(--subtext-0);
+    }
+    .description {
+        display: block;
+        font-weight: 400;
+    }
+    .mobile,
+    .dark-icon,
+    :global(html.dark) .light-icon {
         display: none;
     }
-
-    html.dark #title-bar .icon-light {
-        display: none;
+    :global(html.dark) .dark-icon {
+        display: block;
     }
-
-    html.dark #title-bar .icon-dark {
-        display: inline;
+    @media (max-width: 850px) {
+        .mobile {
+            display: flex;
+        }
+        .desktop,
+        #audience-menu,
+        #product-menu,
+        #feature-menu {
+            display: none;
+        }
+        #mobile-menu {
+            left: auto;
+            right: 2vw;
+        }
+    }
+    @media (min-width: 851px) {
+        #mobile-menu {
+            display: none;
+        }
     }
 </style>

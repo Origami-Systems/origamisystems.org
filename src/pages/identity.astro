@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import IdentityPreview from "@/IdentityPreview.astro";
 import { AppSubmitButton, Card } from "@origami-systems/ui";
 import {
     Building,
@@ -8,24 +8,10 @@ import {
     Network,
     RefreshCw,
     ShieldCheck,
-    UserRound,
     Smartphone,
 } from "@lucide/astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheIdentityWordmark from "@/wordmarks/TheIdentityWordmark.astro";
-import house from "@assets/icons/house/light/rounded.png";
-import shows from "@assets/icons/shows/light/rounded.png";
-import signups from "@assets/icons/signups/light/rounded.png";
-import houseDark from "@assets/icons/house/dark/rounded.png";
-import showsDark from "@assets/icons/shows/dark/rounded.png";
-import signupsDark from "@assets/icons/signups/dark/rounded.png";
-
-const apps = [
-    { name: "House", light: house, dark: houseDark },
-    { name: "Signups", light: signups, dark: signupsDark },
-    { name: "Shows", light: shows, dark: showsDark },
-];
-
 const features = [
     {
         title: "Sign-in that actually keeps you signed in.",
@@ -88,7 +74,7 @@ const features = [
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <AppSubmitButton {...{ primary: true }} client:only="vue">
+                    <AppSubmitButton {...{ primary: true }}>
                         Open your account
                     </AppSubmitButton>
                 </a>
@@ -97,47 +83,14 @@ const features = [
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    <AppSubmitButton client:only="vue">
+                    <AppSubmitButton>
                         Read account guides
                     </AppSubmitButton>
                 </a>
             </div>
         </div>
 
-        <figure
-            class="identity-preview"
-            aria-label="Demo of one account connected to three apps"
-        >
-            <div class="profile">
-                <span class="avatar" aria-hidden="true">
-                    <UserRound size={32} />
-                </span>
-                <strong>Your account</strong>
-                <span>Your Organization</span>
-                <div class="verification">
-                    <ShieldCheck size={18} aria-hidden="true" />
-                    Signed in with a passkey
-                </div>
-            </div>
-            <ul>
-                {apps.map(({ name, light, dark }) => (
-                    <li>
-                        <button
-                            type="button"
-                            data-app={name}
-                            aria-pressed="false"
-                        >
-                            <Image src={light} class="light" alt="" />
-                            <Image src={dark} class="dark-icon" alt="" />
-                            {name}
-                        </button>
-                    </li>
-                ))}
-            </ul>
-            <figcaption aria-live="polite">
-                Try switching apps. You stay signed in.
-            </figcaption>
-        </figure>
+        <IdentityPreview />
     </section>
 
     <section class="page-section">
@@ -177,59 +130,13 @@ const features = [
                 target="_blank"
                 rel="noopener noreferrer"
             >
-                <AppSubmitButton {...{ primary: true }} client:only="vue">
+                <AppSubmitButton {...{ primary: true }}>
                     Open the Account App
                 </AppSubmitButton>
             </a>
         </div>
     </section>
 </MainLayout>
-
-<script>
-    const preview = document.querySelector(".identity-preview");
-    const caption = preview?.querySelector("figcaption");
-    const buttons =
-        preview?.querySelectorAll<HTMLButtonElement>("button[data-app]");
-
-    if (buttons && caption) {
-        const key = "identity-demo-app";
-        function selectApp(app: string) {
-            buttons?.forEach((button) => {
-                button.setAttribute(
-                    "aria-pressed",
-                    String(button.dataset.app === app),
-                );
-            });
-            if (caption)
-                caption.textContent = `You’re still signed in to ${app}.`;
-        }
-
-        for (const button of buttons) {
-            const app = button.dataset.app!;
-            button.addEventListener("click", () => {
-                selectApp(app);
-                try {
-                    sessionStorage.setItem(key, app);
-                } catch {
-                    // The demo also works when browser storage is disabled.
-                }
-            });
-        }
-        try {
-            const saved = sessionStorage.getItem(key);
-            if (
-                saved &&
-                Array.from(buttons).some(
-                    (button) => button.dataset.app === saved,
-                )
-            ) {
-                selectApp(saved);
-            }
-        } catch {
-            // Start with the prompt when storage is unavailable.
-        }
-    }
-</script>
 
 <style>
     :global(main.identity-page) {
@@ -255,7 +162,7 @@ const features = [
         margin: 0;
         font-size: clamp(3rem, 6vw, 5rem);
         letter-spacing: -0.025em;
-        line-height: 1.02;
+        line-height: 1.06;
         text-wrap: balance;
     }
     .hero-tagline {
@@ -268,143 +175,10 @@ const features = [
     .hero .actions {
         margin-top: 2rem;
     }
-    .identity-preview {
-        --line: color-mix(in srgb, var(--accent) 55%, var(--background-0));
-        margin: 0 auto;
-        width: min(100%, 480px);
-        padding: clamp(24px, 4vw, 48px) 0;
-        border-radius: calc(var(--border-radius) + 8px);
-        background:
-            radial-gradient(
-                    circle,
-                    color-mix(in srgb, var(--accent) 18%, transparent) 1px,
-                    transparent 1.25px
-                )
-                center / 16px 16px,
-            color-mix(in srgb, var(--accent) 6%, var(--background-0));
-        text-align: center;
-    }
-    .profile {
-        display: grid;
-        justify-items: center;
-        width: fit-content;
-        margin: auto;
-        padding: 22px clamp(14px, 3vw, 36px);
-        background: var(--card-background);
-        border: var(--border);
-        border-radius: var(--border-radius);
-        color: var(--subtext-0);
-        font-size: 0.95rem;
-    }
-    .profile strong {
-        font-size: 1.35rem;
-        color: var(--text-0);
-        margin: 10px 0 2px;
-    }
-    .avatar {
-        display: grid;
-        place-items: center;
-        width: 60px;
-        aspect-ratio: 1;
-        border-radius: 50%;
-        color: var(--always-white);
-        background: var(--accent);
-        font-size: 1.4rem;
-        font-weight: 800;
-    }
-    .verification {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: var(--border);
-        font-size: 0.875rem;
-        color: var(--text-1);
-    }
-    .verification :global(svg) {
-        color: var(--success);
-    }
-    ul {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        width: 90%;
-        margin: auto;
-        padding: 0;
-        list-style: none;
-    }
-    li {
-        position: relative;
-        display: grid;
-        justify-items: center;
-        gap: 8px;
-        padding-top: 64px;
-        font-weight: 700;
-        font-size: 0.95rem;
-    }
-    li::before {
-        content: "";
-        position: absolute;
-        top: 32px;
-        height: 32px;
-        width: 100%;
-        box-sizing: border-box;
-        border: 2px solid var(--line);
-    }
-    li:first-child::before {
-        left: 50%;
-        border-width: 2px 0 0 2px;
-        border-top-left-radius: 14px;
-    }
-    li:last-child::before {
-        right: 50%;
-        border-width: 2px 2px 0 0;
-        border-top-right-radius: 14px;
-    }
-    li:nth-child(2)::before {
-        top: 0;
-        height: 64px;
-        width: 0;
-        border-width: 0 0 0 2px;
-    }
-    li button {
-        display: grid;
-        justify-items: center;
-        gap: 8px;
-        width: 100%;
-        padding: 0;
-        border: 0;
-        border-radius: var(--border-radius);
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-    }
-    li button:is(:hover, :focus-visible, [aria-pressed="true"]) img {
-        outline: 3px solid var(--accent);
-        outline-offset: 3px;
-        border-radius: 22%;
-    }
-    figcaption {
-        margin: 24px 12px 0;
-        font-size: 0.95rem;
-        color: var(--text-1);
-    }
-    li img {
-        width: min(68px, 72%);
-        height: auto;
-    }
-    .dark-icon,
-    :global(html.dark) .light {
-        display: none;
-    }
-    :global(html.dark) .dark-icon {
-        display: block;
-    }
     .feature-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: var(--marketing-grid-gap);
         width: min(1000px, 100%);
     }
     .feature-grid > :global(:first-child) {

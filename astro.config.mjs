@@ -12,6 +12,12 @@ export default defineConfig({
     output: "static",
     redirects: {
         "/house": "https://the-house-app.com",
+        "/house/who-its-for": "https://the-house-app.com/who-its-for",
+        "/house/features/points": "https://the-house-app.com/features/points",
+        "/house/features/games": "https://the-house-app.com/features/games",
+        "/house/features/announcements": "https://the-house-app.com/features/announcements",
+        "/house/features/calendars": "https://the-house-app.com/features/calendars",
+        "/house/features/members": "https://the-house-app.com/features/members",
         "/faq": "https://help.origamisystems.org",
     },
     integrations: [vue(), sitemap(), mdx()],

@@ -65,12 +65,12 @@ const features = [
             <div class="actions">
                 <p class="coming-soon">Coming soon</p>
                 <a href="/shows">
-                    <AppSubmitButton client:only="vue">
+                    <AppSubmitButton>
                         Explore The Shows App
                     </AppSubmitButton>
                 </a>
                 <a href="/contact">
-                    <AppSubmitButton client:only="vue">
+                    <AppSubmitButton>
                         Talk to Us
                     </AppSubmitButton>
                 </a>
@@ -120,12 +120,7 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>A local home for show day.</h2>
-            <p>
-                Connect is being designed as a companion to The Shows App for
-                venues and production teams. Prepare a show ahead of time, then
-                run it on your local network with the files and screens you
-                need.
-            </p>
+            <p>Prepare your show online, then run it from the venue’s local network with your media and displays.</p>
         </div>
     </section>
 
@@ -169,48 +164,17 @@ const features = [
         ))}
     </section>
 
-    <section class="getting-started">
-        <div class="steps-title">
-            <h2>Ready before the doors open.</h2>
-        </div>
-        <p class="steps-description">
-            Connect is planned to help your team prepare, run, and sync a show.
-        </p>
-        <ol class="steps">
-            <li>
-                <strong>Prepare the show</strong>
-                <p>Download the rundown and media while you're online.</p>
-            </li>
-            <li>
-                <strong>Connect your screens</strong>
-                <p>
-                    Open the operator view and displays on your local network.
-                </p>
-            </li>
-            <li>
-                <strong>Run and sync</strong>
-                <p>
-                    Run the show locally and sync its activity when you're back
-                    online.
-                </p>
-            </li>
-        </ol>
-    </section>
-
     <section class="cta">
         <div class="cta-copy">
             <h2>The Shows App Connect is coming soon.</h2>
-            <p>
-                Tell us about your venue or production setup, or learn more
-                about The Shows App.
-            </p>
+            <p>Tell us about your venue or production setup.</p>
         </div>
         <div class="actions">
             <a href="/contact">
-                <AppSubmitButton client:only="vue">Talk to Us</AppSubmitButton>
+                <AppSubmitButton>Talk to Us</AppSubmitButton>
             </a>
             <a href="/shows">
-                <AppSubmitButton client:only="vue">
+                <AppSubmitButton>
                     Explore The Shows App
                 </AppSubmitButton>
             </a>
@@ -266,7 +230,7 @@ const features = [
         margin: 0;
         font-size: clamp(3rem, 5vw, 4.7rem);
         letter-spacing: -0.055em;
-        line-height: 1;
+        line-height: 1.06;
     }
     .hero-tagline {
         margin: 1.1rem 0 0;
@@ -396,22 +360,21 @@ const features = [
     .page-section .section-intro {
         max-width: 850px;
     }
-    .page-section .section-intro h2,
-    .getting-started h2 {
+    .page-section .section-intro h2 {
         margin: 0;
         font-size: clamp(2.2rem, 5vw, 4.2rem);
-        line-height: 1.05;
+        line-height: 1.1;
         letter-spacing: -0.055em;
     }
     .page-section .section-intro p {
         max-width: 720px;
-        margin: 1.4rem auto 0;
+        margin: 0 auto;
         line-height: 1.7;
     }
     .feature-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: var(--marketing-grid-gap);
         width: min(1000px, 100%);
     }
     .feature {
@@ -458,54 +421,6 @@ const features = [
         padding: 10px;
         font-size: 0.88rem;
     }
-    .getting-started {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
-        width: min(1000px, 100%);
-    }
-    .steps-title {
-        grid-column: span 2;
-        align-self: center;
-    }
-    .steps-description {
-        margin: 0;
-        padding: 5px 10px;
-        color: var(--subtext-0);
-        line-height: 1.65;
-    }
-    .steps {
-        grid-column: span 3;
-        display: grid;
-        grid-template-columns: subgrid;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-        counter-reset: step;
-    }
-    .steps li {
-        display: flex;
-        flex-direction: column;
-        border-top: 2px solid var(--background-1);
-        padding: 1.4rem 0.4rem 0;
-        counter-increment: step;
-    }
-    .steps li::before {
-        content: "0" counter(step);
-        color: var(--accent);
-        font-size: 0.8rem;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-    }
-    .steps strong {
-        margin-top: 2rem;
-        font-size: 1.18rem;
-    }
-    .steps p {
-        margin: 0.5rem 0 0;
-        color: var(--subtext-0);
-        line-height: 1.5;
-    }
     @media (max-width: 850px) {
         :global(main.shows-connect-page) {
             gap: 5rem;
@@ -546,18 +461,6 @@ const features = [
         }
         h1 {
             font-size: clamp(2.8rem, 11vw, 4rem);
-        }
-        .getting-started,
-        .steps {
-            grid-template-columns: 1fr;
-        }
-        .steps-title,
-        .steps-description,
-        .steps {
-            grid-column: 1;
-        }
-        .steps li {
-            margin-top: 1rem;
         }
     }
     @media (max-width: 430px) {

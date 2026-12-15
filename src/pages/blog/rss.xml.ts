@@ -2,13 +2,8 @@ import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
 import rss from "@astrojs/rss";
 
-function formatDate(date: Date) {
-    date.setUTCHours(0);
-    return date;
-}
-
 export const GET: APIRoute = async (context) => {
-    const unsortedPosts = await getCollection("blog");
+    const unsortedPosts = await getCollection("blog", ({ data }) => !data.draft);
     const posts = unsortedPosts.sort(
         (a, b) => Number(b.data.timestamp) - Number(a.data.timestamp),
     );
@@ -21,7 +16,7 @@ export const GET: APIRoute = async (context) => {
             title: data.title,
             description: data.description,
             link: `/blog/${data.slug}/`,
-            pubDate: formatDate(data.timestamp),
+            pubDate: data.timestamp,
         })),
     });
 };

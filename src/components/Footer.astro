@@ -1,102 +1,65 @@
 ---
-import { Image } from "astro:assets";
-import IconLight from "@assets/icons/light/icon.png";
+import OrigamiSystemsWordmark from "@/wordmarks/OrigamiSystemsWordmark.astro";
+import { products } from "~/utils/products";
+
+const socials = [
+    ["Instagram", "https://www.instagram.com/origamisystems"],
+    ["Facebook", "https://www.facebook.com/origamisystemsllc"],
+    ["LinkedIn", "https://www.linkedin.com/company/origami-systems"],
+    ["X", "https://x.com/_origamisystems"],
+];
 ---
 
 <footer class="footer">
-    <div class="footer-left">
-        <div class="footer-info">
-            <Image
-                src={IconLight}
-                alt="Origami Systems Logo"
-                title="Origami Systems"
-                width="64"
-                height="64"
-                class="footer-logo"
-            />
-            <div class="footer-text">
-                <strong>Origami Systems</strong>
-                <br />
-                &copy; 2024-{new Date().getFullYear()} Origami Systems LLC. All
-                rights reserved.
-            </div>
+    <div class="inner">
+        <div class="main">
+            <a class="brand" href="/" aria-label="Origami Systems home">
+                <OrigamiSystemsWordmark />
+            </a>
+            <nav aria-label="Footer">
+                <div>
+                    <h2>Products</h2>
+                    {products.map((app) => (
+                        <a
+                            href={app.href}
+                            {...(app.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                            The {app.name} App
+                        </a>
+                    ))}
+                </div>
+                <div>
+                    <h2>Who We Serve</h2>
+                    <a href="/schools">Schools</a>
+                    <a href="/churches">Churches</a>
+                    <a href="/organizations">Organizations</a>
+                </div>
+                <div>
+                    <h2>Company</h2>
+                    <a href="/about">About</a>
+                    <a href="/blog">Blog</a>
+                    <a href="/contact">Contact</a>
+                    <a href="/products">All Products</a>
+                </div>
+                <div>
+                    <h2>Help</h2>
+                    <a href="https://account.origamisystems.org" target="_blank" rel="noopener noreferrer">Account</a>
+                    <a href="https://help.origamisystems.org" target="_blank" rel="noopener noreferrer">The Help App</a>
+                    <a href="/bugs-tracker">Report a Bug</a>
+                    <a href="https://status.origamisystems.org" target="_blank" rel="noopener noreferrer">Status</a>
+                </div>
+            </nav>
         </div>
-    </div>
-
-    <div class="footer-right">
-        <div class="footer-columns">
-            <div>
-                <h4>Company</h4>
-                <a href="/">Home</a>
-                <a href="/about">About</a>
-                <a href="/schools">For Schools</a>
-                <a href="/blog">Blog</a>
-            </div>
-            <div>
-                <h4>Products</h4>
-                <a
-                    href="https://account.origamisystems.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Account
-                </a>
-                <a
-                    href="https://the-house-app.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    The House App
-                </a>
-                <a href="/signups">The Signups App</a>
-                <a href="/shows">The Shows App</a>
-                <a href="/grades">The Grades App</a>
-            </div>
-            <div>
-                <h4>Socials</h4>
-                <a
-                    href="https://www.instagram.com/origamisystems"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Instagram
-                </a>
-                <a
-                    href="https://www.facebook.com/origamisystemsllc"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Facebook
-                </a>
-                <a
-                    href="https://www.linkedin.com/company/origami-systems"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    LinkedIn
-                </a>
-                <a
-                    href="https://x.com/_origamisystems"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    X
-                </a>
-            </div>
-            <div>
-                <h4>Help</h4>
-                <a
-                    href="https://help.origamisystems.org"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    The Help App
-                </a>
-                <a href="https://status.origamisystems.org" target="_blank">
-                    Status
-                </a>
+        <div class="bottom">
+            <small>&copy; 2024–{new Date().getFullYear()} Origami Systems LLC. All rights reserved.</small>
+            <div class="legal">
                 <a href="/terms">Terms</a>
                 <a href="/privacy">Privacy</a>
+            </div>
+            <div class="socials">
+                {socials.map(([name, href]) => (
+                    <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+                ))}
             </div>
         </div>
     </div>
@@ -104,116 +67,118 @@ import IconLight from "@assets/icons/light/icon.png";
 
 <style>
     .footer {
-        margin-top: 6.5rem;
-        padding: 2rem;
+        margin-top: clamp(2rem, 5vw, 4rem);
         border-top: var(--divider-thin);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: -35px;
-        transition: var(--transitions);
-    }
-    .footer .footer-left {
-        margin-bottom: 1rem;
-    }
-    .footer .footer-left .footer-info {
-        display: flex;
-        align-items: center;
-    }
-    .footer .footer-left .footer-info .footer-logo {
-        border-radius: 0.5rem;
-        margin-right: 1rem;
-        user-select: none;
-    }
-    .footer .footer-left .footer-info .footer-text a {
-        text-decoration: none;
-    }
-    .footer .footer-right .footer-columns {
-        display: grid;
-        grid-template-columns: repeat(4, max-content);
-        gap: 2.5rem;
+        color: var(--subtext-0);
+        font-size: 0.925rem;
         text-align: left;
     }
-    .footer .footer-right .footer-columns h4 {
-        white-space: nowrap;
-        font-weight: bold;
+    .inner {
+        max-width: 1180px;
+        margin-inline: auto;
+        padding: clamp(2rem, 4vw, 3.5rem) 16px 1rem;
+    }
+    .main,
+    .bottom,
+    .legal,
+    .socials {
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    .main {
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+    .brand {
+        width: 165px;
+        flex-shrink: 0;
+        line-height: 0;
+    }
+    nav {
+        display: grid;
+        grid-template-columns: repeat(4, max-content);
+        justify-content: space-between;
+        width: min(100%, 800px);
+        gap: 1.5rem;
+    }
+    h2 {
+        margin: 0 0 0.5rem;
         font-size: 1rem;
-        margin-bottom: 0.5rem;
-        user-select: none;
+        color: var(--text-0);
     }
-    .footer .footer-right .footer-columns a {
-        display: block;
+    a {
+        display: flex;
+        align-items: center;
+        width: fit-content;
+        min-height: 2.25rem;
         color: var(--text-1);
-        font-size: 0.9rem;
+        line-height: 1.4;
         text-decoration: none;
-        white-space: nowrap;
-        margin: 0.25rem 0;
-        transition: color 0.2s ease;
+        border-radius: 4px;
     }
-    .footer .footer-right .footer-columns a:hover {
+    a:hover,
+    a:focus-visible {
         color: var(--accent);
     }
-
-    .link {
-        color: var(--accent);
-        font-weight: bold;
+    a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
     }
-
-    @media (max-width: 1100px) {
-        .footer {
-            padding: 1rem;
-            display: flex;
+    .bottom {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: var(--divider-thin);
+        flex-wrap: wrap;
+        row-gap: 0.5rem;
+    }
+    small {
+        font-size: 0.85rem;
+        line-height: 1.6;
+    }
+    .socials {
+        margin-left: auto;
+    }
+    .socials a:last-child {
+        min-width: 2rem;
+        justify-content: center;
+    }
+    @media (max-width: 900px) {
+        .main {
             flex-direction: column;
-            align-items: flex-start;
-            gap: 1.5rem;
         }
-        .footer-left {
+        nav {
             width: 100%;
-            order: 2;
-            margin-bottom: 0;
         }
-        .footer-left .footer-info {
-            justify-content: center;
-            text-align: left;
-        }
-        .footer-left .footer-info .footer-logo {
-            margin-right: 0.5rem;
-        }
-        .footer-left .footer-info .footer-text {
-            font-size: 0.85rem;
-            word-wrap: wrap;
-            word-spacing: normal;
-            word-break: normal;
-        }
-        .footer-right {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 1.5rem;
+        small {
             order: 1;
             width: 100%;
         }
-        .footer .footer-right .footer-columns {
-            display: grid;
-            grid-template-columns: repeat(4, max-content);
-            justify-content: center;
-            gap: 1rem 2.5rem;
-            width: 100%;
+    }
+    @media (max-width: 640px) {
+        nav {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem 1rem;
         }
-        .footer-right .footer-columns h4 {
-            font-size: 1rem;
+        .brand {
+            width: 140px;
         }
-        .footer-right .footer-columns a {
-            font-size: 0.9rem;
-            padding: 0.25rem 0;
+        .bottom {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.25rem;
+        }
+        .socials {
+            order: -1;
+            margin-left: 0;
+            flex-wrap: wrap;
+            gap: 0 1rem;
         }
     }
-    @media (max-width: 750px) {
-        .footer .footer-right .footer-columns {
-            display: grid;
-            grid-template-columns: repeat(2, auto);
-            justify-content: center;
-            gap: 1.5rem 3rem;
+    @media (pointer: coarse) {
+        a {
+            min-height: 44px;
         }
     }
 </style>
