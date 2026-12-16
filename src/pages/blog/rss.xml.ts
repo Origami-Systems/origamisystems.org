@@ -4,9 +4,7 @@ import rss from "@astrojs/rss";
 
 export const GET: APIRoute = async (context) => {
     const unsortedPosts = await getCollection("blog", ({ data }) => !data.draft);
-    const posts = unsortedPosts.sort(
-        (a, b) => Number(b.data.timestamp) - Number(a.data.timestamp),
-    );
+    const posts = unsortedPosts.sort((a, b) => Number(b.data.timestamp) - Number(a.data.timestamp));
 
     return rss({
         title: "Origami Systems",

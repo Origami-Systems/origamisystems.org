@@ -59,15 +59,8 @@ const products = [
                 <Tag
                     class="product"
                     href={product.href}
-                    target={
-                        product.href?.startsWith("http") ? "_blank" : undefined
-                    }
-                    rel={
-                        product.href?.startsWith("http")
-                            ? "noopener noreferrer"
-                            : undefined
-                    }
-                >
+                    target={product.href?.startsWith("http") ? "_blank" : undefined}
+                    rel={product.href?.startsWith("http") ? "noopener noreferrer" : undefined}>
                     <span class="app-icon">
                         <Image src={product.light} alt="" class="icon-light" />
                         <Image src={product.dark} alt="" class="icon-dark" />
@@ -83,13 +76,7 @@ const products = [
                         </span>
                         <small>{product.description}</small>
                     </span>
-                    {!product.soon && (
-                        <ArrowUpRight
-                            size={20}
-                            class="arrow"
-                            aria-hidden="true"
-                        />
-                    )}
+                    {!product.soon && <ArrowUpRight size={20} class="arrow" aria-hidden="true" />}
                 </Tag>
             </li>
         );

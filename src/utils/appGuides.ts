@@ -152,8 +152,7 @@ export const appGuides: AppGuide[] = [
                 slug: "sharing",
                 title: "Sharing and access",
                 icon: "link",
-                summary:
-                    "Share one link, a QR code, or embed the form on your own website.",
+                summary: "Share one link, a QR code, or embed the form on your own website.",
                 sections: [
                     {
                         heading: "One public link",
@@ -267,8 +266,7 @@ export const appGuides: AppGuide[] = [
                 slug: "live",
                 title: "Running the show live",
                 icon: "timer",
-                summary:
-                    "Start, pause, and advance cues, and see how far ahead or behind you are.",
+                summary: "Start, pause, and advance cues, and see how far ahead or behind you are.",
                 sections: [
                     {
                         heading: "A console for show day",
@@ -288,8 +286,7 @@ export const appGuides: AppGuide[] = [
                 slug: "displays",
                 title: "Stage displays",
                 icon: "monitor",
-                summary:
-                    "Countdown clocks and booth messages on any screen, from one link.",
+                summary: "Countdown clocks and booth messages on any screen, from one link.",
                 sections: [
                     {
                         heading: "Any screen works",

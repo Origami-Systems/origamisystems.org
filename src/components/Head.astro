@@ -47,12 +47,13 @@ const organization = {
 };
 
 const websiteID = new URL("/#website", site).href;
-const pageType = {
-    "/about": "AboutPage",
-    "/contact": "ContactPage",
-    "/blog": "CollectionPage",
-    "/products": "CollectionPage",
-}[Astro.url.pathname.replace(/\/$/, "")] ?? "WebPage";
+const pageType =
+    {
+        "/about": "AboutPage",
+        "/contact": "ContactPage",
+        "/blog": "CollectionPage",
+        "/products": "CollectionPage",
+    }[Astro.url.pathname.replace(/\/$/, "")] ?? "WebPage";
 
 const structuredData =
     type === "article"
@@ -110,11 +111,7 @@ const structuredData =
 <meta property="og:locale" content="en_US" />
 <meta property="og:image" content={imageURL} />
 <meta property="og:image:alt" content={imageAlt} />
-{
-    publishedTime && (
-        <meta property="article:published_time" content={publishedTime.toISOString()} />
-    )
-}
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:site" content="@_origamisystems" />
@@ -124,7 +121,9 @@ const structuredData =
 <meta name="twitter:image:alt" content={imageAlt} />
 
 {!noindex && (
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+    <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
 )}
 
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5fcff" />

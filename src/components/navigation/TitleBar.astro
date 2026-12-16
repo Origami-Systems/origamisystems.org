@@ -30,17 +30,14 @@ const external = (href: string) =>
     id="title-bar"
     aria-label="Main"
     class:list={{ "app-mode": guide }}
-    style={guide && `--accent: ${guide.accent}`}
->
+    style={guide && `--accent: ${guide.accent}`}>
     <a href="/" aria-label="Origami Systems home">
         <img src="/favicon.svg" width="32" height="32" alt="" />
     </a>
     <div class="desktop" data-hover-menu={menuId}>
-        <AppSubmitButton
-            client:load
-            {...{ quiet: true, type: "button", popovertarget: menuId }}
-        >
-            {guide ? "Features" : "Products"} <ChevronDown size={17} />
+        <AppSubmitButton client:load {...{ quiet: true, type: "button", popovertarget: menuId }}>
+            {guide ? "Features" : "Products"}
+            <ChevronDown size={17} />
         </AppSubmitButton>
     </div>
     {!guide && (
@@ -48,8 +45,7 @@ const external = (href: string) =>
             <div data-hover-menu="audience-menu">
                 <AppSubmitButton
                     client:load
-                    {...{ quiet: true, type: "button", popovertarget: "audience-menu" }}
-                >
+                    {...{ quiet: true, type: "button", popovertarget: "audience-menu" }}>
                     Who We Serve <ChevronDown size={17} />
                 </AppSubmitButton>
             </div>
@@ -68,8 +64,7 @@ const external = (href: string) =>
         <AppSubmitButton
             client:load
             {...{ quiet: true, type: "button", popovertarget: "mobile-menu" }}
-            aria-label="Menu"
-        >
+            aria-label="Menu">
             <Menu />
         </AppSubmitButton>
     </div>
@@ -87,13 +82,17 @@ const external = (href: string) =>
         guide ? (
             <div id={id} popover="auto">
                 {id === "mobile-menu" && (
-                    <a href={guide.homeHref} {...external(guide.homeHref)}>{guide.name}</a>
+                    <a href={guide.homeHref} {...external(guide.homeHref)}>
+                        {guide.name}
+                    </a>
                 )}
                 {guide.features.map((f) => {
                     const href = `/${guide.id}/features/${f.slug}`;
                     return (
                         <a href={href} aria-current={current === href ? "page" : undefined}>
-                            <span class="feature-icon"><GuideIcon name={f.icon} size={20} /></span>
+                            <span class="feature-icon">
+                                <GuideIcon name={f.icon} size={20} />
+                            </span>
                             <span>
                                 {f.title}
                                 <small class="description">{f.summary}</small>
@@ -101,7 +100,9 @@ const external = (href: string) =>
                         </a>
                     );
                 })}
-                <a href="/products" class="all-apps">All Origami Systems apps</a>
+                <a href="/products" class="all-apps">
+                    All Origami Systems apps
+                </a>
             </div>
         ) : (
             <div id={id} popover="auto">
@@ -118,8 +119,7 @@ const external = (href: string) =>
                             />
                         ))}
                         <span>
-                            The {app.name} App{" "}
-                            {app.soon && <small>· Coming soon</small>}
+                            The {app.name} App {app.soon && <small>· Coming soon</small>}
                             <small class="description">{app.description}</small>
                         </span>
                     </a>
@@ -135,8 +135,7 @@ const external = (href: string) =>
                         ))}
                     </>
                 )}
-                {id === "mobile-menu" &&
-                    links.map(([name, path]) => <a href={path}>{name}</a>)}
+                {id === "mobile-menu" && links.map(([name, path]) => <a href={path}>{name}</a>)}
             </div>
         ),
     )}
@@ -255,8 +254,7 @@ const external = (href: string) =>
         white-space: nowrap;
     }
     [popover] {
-        inset: calc(var(--title-bar-height) + 4px) auto auto
-            clamp(16px, 6vw, 100px);
+        inset: calc(var(--title-bar-height) + 4px) auto auto clamp(16px, 6vw, 100px);
         margin: 0;
         background: var(--background-0);
         border: var(--border);
@@ -311,10 +309,18 @@ const external = (href: string) =>
     [popover]:popover-open a {
         animation: item-in 0.25s ease backwards;
     }
-    [popover]:popover-open a:nth-child(2) { animation-delay: 30ms; }
-    [popover]:popover-open a:nth-child(3) { animation-delay: 60ms; }
-    [popover]:popover-open a:nth-child(4) { animation-delay: 90ms; }
-    [popover]:popover-open a:nth-child(5) { animation-delay: 120ms; }
+    [popover]:popover-open a:nth-child(2) {
+        animation-delay: 30ms;
+    }
+    [popover]:popover-open a:nth-child(3) {
+        animation-delay: 60ms;
+    }
+    [popover]:popover-open a:nth-child(4) {
+        animation-delay: 90ms;
+    }
+    [popover]:popover-open a:nth-child(5) {
+        animation-delay: 120ms;
+    }
     @keyframes item-in {
         from {
             opacity: 0;

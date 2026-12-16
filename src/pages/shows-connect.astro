@@ -1,13 +1,6 @@
 ---
 import { AppSubmitButton, Card } from "@origami-systems/ui";
-import {
-    CloudUpload,
-    HardDriveDownload,
-    Laptop,
-    Monitor,
-    Network,
-    WifiOff,
-} from "@lucide/astro";
+import { CloudUpload, HardDriveDownload, Laptop, Monitor, Network, WifiOff } from "@lucide/astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheShowsAppWordmark from "@/wordmarks/TheShowsAppWordmark.astro";
 
@@ -50,8 +43,7 @@ const features = [
     image="/icons/shows/light/icon-square@3x.png"
     imageAlt="The Shows App icon"
     description="The Shows App Connect is a planned local companion for running prepared shows on your venue network, even without internet."
-    mainClass="marketing shows-connect-page"
->
+    mainClass="marketing shows-connect-page">
     <section class="hero">
         <div class="hero-copy">
             <div class="wordmark">
@@ -59,8 +51,7 @@ const features = [
             </div>
             <h1>Keep your show running locally.</h1>
             <p class="hero-tagline">
-                The Shows App Connect brings your show, media, and screens onto
-                your venue network.
+                The Shows App Connect brings your show, media, and screens onto your venue network.
             </p>
             <div class="actions">
                 <p class="coming-soon">Coming soon</p>
@@ -83,7 +74,8 @@ const features = [
                     <span>Example show</span>
                 </div>
                 <span class="offline-status">
-                    <WifiOff size={15} aria-hidden="true" /> Offline
+                    <WifiOff size={15} aria-hidden="true" />
+                    Offline
                 </span>
             </div>
             <div class="operator-timer">
@@ -120,18 +112,16 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>A local home for show day.</h2>
-            <p>Prepare your show online, then run it from the venue’s local network with your media and displays.</p>
+            <p>
+                Prepare your show online, then run it from the venue’s local network with your media
+                and displays.
+            </p>
         </div>
     </section>
 
     <section class="feature-grid" aria-label="Planned features">
         {features.map((feature, index) => (
-            <Card
-                class:list={[
-                    "feature",
-                    { wide: index === 0 || index === features.length - 1 },
-                ]}
-            >
+            <Card class:list={["feature", { wide: index === 0 || index === features.length - 1 }]}>
                 <span class="feature-icon">
                     <feature.icon size={24} aria-hidden="true" />
                 </span>
@@ -140,23 +130,28 @@ const features = [
                 {index === 0 && (
                     <div class="feature-example">
                         <span>
-                            Run of show <strong>Downloaded</strong>
+                            Run of show
+                            <strong>Downloaded</strong>
                         </span>
                         <span>
-                            Slides and media <strong>Checked</strong>
+                            Slides and media
+                            <strong>Checked</strong>
                         </span>
                         <span>
-                            Storage <strong>Available</strong>
+                            Storage
+                            <strong>Available</strong>
                         </span>
                     </div>
                 )}
                 {index === features.length - 1 && (
                     <div class="feature-example">
                         <span>
-                            Outside production tools <strong>Planned</strong>
+                            Outside production tools
+                            <strong>Planned</strong>
                         </span>
                         <span>
-                            Additional AV outputs <strong>Future work</strong>
+                            Additional AV outputs
+                            <strong>Future work</strong>
                         </span>
                     </div>
                 )}
@@ -185,9 +180,7 @@ const features = [
 <script>
     const timer = document.querySelector<HTMLElement>(".operator-timer");
     const time = timer?.querySelector<HTMLElement>("[data-example-time]");
-    const label = timer?.querySelector<HTMLElement>(
-        "[data-example-timer-label]",
-    );
+    const label = timer?.querySelector<HTMLElement>("[data-example-timer-label]");
 
     if (timer && time && label) {
         const end = Date.now() + 30_000;

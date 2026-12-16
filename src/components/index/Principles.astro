@@ -22,12 +22,15 @@ const principles = [
 ---
 
 <CardGrid class="card-grid-wide three-up" minWidth="220px">
-    {
-        principles.map((p) => (
-            <Card heading="h3">
-                <span slot="title" class="card-title-row"><span class="feature-icon"><p.icon size={22} aria-hidden="true" /></span>{p.title}</span>
-                <p>{p.text}</p>
-            </Card>
-        ))
-    }
+    {principles.map((p) => (
+        <Card heading="h3">
+            <span slot="title" class="card-title-row">
+                <span class="feature-icon">
+                    <p.icon size={22} aria-hidden="true" />
+                </span>
+                {p.title}
+            </span>
+            <p>{p.text}</p>
+        </Card>
+    ))}
 </CardGrid>

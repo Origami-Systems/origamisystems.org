@@ -22,8 +22,9 @@ const socials = [
                     {products.map((app) => (
                         <a
                             href={app.href}
-                            {...(app.href.startsWith("https://") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        >
+                            {...(app.href.startsWith("https://")
+                                ? { target: "_blank", rel: "noopener noreferrer" }
+                                : {})}>
                             The {app.name} App
                         </a>
                     ))}
@@ -43,22 +44,41 @@ const socials = [
                 </div>
                 <div>
                     <h2>Help</h2>
-                    <a href="https://account.origamisystems.org" target="_blank" rel="noopener noreferrer">Account</a>
-                    <a href="https://help.origamisystems.org" target="_blank" rel="noopener noreferrer">The Help App</a>
+                    <a
+                        href="https://account.origamisystems.org"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Account
+                    </a>
+                    <a
+                        href="https://help.origamisystems.org"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        The Help App
+                    </a>
                     <a href="/bugs-tracker">Report a Bug</a>
-                    <a href="https://status.origamisystems.org" target="_blank" rel="noopener noreferrer">Status</a>
+                    <a
+                        href="https://status.origamisystems.org"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Status
+                    </a>
                 </div>
             </nav>
         </div>
         <div class="bottom">
-            <small>&copy; 2024–{new Date().getFullYear()} Origami Systems LLC. All rights reserved.</small>
+            <small>
+                &copy; 2024–{new Date().getFullYear()} Origami Systems LLC. All rights reserved.
+            </small>
             <div class="legal">
                 <a href="/terms">Terms</a>
                 <a href="/privacy">Privacy</a>
             </div>
             <div class="socials">
                 {socials.map(([name, href]) => (
-                    <a href={href} target="_blank" rel="noopener noreferrer">{name}</a>
+                    <a href={href} target="_blank" rel="noopener noreferrer">
+                        {name}
+                    </a>
                 ))}
             </div>
         </div>

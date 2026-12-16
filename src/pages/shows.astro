@@ -1,13 +1,6 @@
 ---
 import { AppSubmitButton, Card } from "@origami-systems/ui";
-import {
-    CalendarClock,
-    Clapperboard,
-    FileUp,
-    Monitor,
-    Repeat2,
-    UsersRound,
-} from "@lucide/astro";
+import { CalendarClock, Clapperboard, FileUp, Monitor, Repeat2, UsersRound } from "@lucide/astro";
 import GuideLinks from "@/guides/GuideLinks.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheShowsAppWordmark from "@/wordmarks/TheShowsAppWordmark.astro";
@@ -57,8 +50,7 @@ const rundown = [
     image="/icons/shows/light/icon-square@3x.png"
     imageAlt="The Shows App icon"
     description="Plan rundowns, collect speaker presentations, and keep your crew on cue with The Shows App. Coming soon."
-    mainClass="marketing shows-page"
->
+    mainClass="marketing shows-page">
     <section class="hero">
         <div class="hero-copy">
             <div class="wordmark">
@@ -66,8 +58,7 @@ const rundown = [
             </div>
             <h1>Keep the show on track.</h1>
             <p class="hero-tagline">
-                Plan your show, collect presentations, and keep your crew and
-                speakers on cue.
+                Plan your show, collect presentations, and keep your crew and speakers on cue.
             </p>
             <div class="actions">
                 <p class="coming-soon">Coming soon</p>
@@ -105,12 +96,7 @@ const rundown = [
 
     <section class="feature-grid" aria-label="Planned features">
         {features.map((feature, index) => (
-            <Card
-                class:list={[
-                    "feature",
-                    { wide: index === 0 || index === features.length - 1 },
-                ]}
-            >
+            <Card class:list={["feature", { wide: index === 0 || index === features.length - 1 }]}>
                 <span class="feature-icon">
                     <feature.icon size={24} aria-hidden="true" />
                 </span>
@@ -119,23 +105,28 @@ const rundown = [
                 {index === 0 && (
                     <div class="feature-example">
                         <span>
-                            Opening presentation <strong>25 min</strong>
+                            Opening presentation
+                            <strong>25 min</strong>
                         </span>
                         <span>
-                            Panel discussion <strong>30 min</strong>
+                            Panel discussion
+                            <strong>30 min</strong>
                         </span>
                         <span>
-                            Break <strong>15 min</strong>
+                            Break
+                            <strong>15 min</strong>
                         </span>
                     </div>
                 )}
                 {index === features.length - 1 && (
                     <div class="feature-example">
                         <span>
-                            Opening presentation <strong>Planned 25 min</strong>
+                            Opening presentation
+                            <strong>Planned 25 min</strong>
                         </span>
                         <span>
-                            Actual time <strong>27 min</strong>
+                            Actual time
+                            <strong>27 min</strong>
                         </span>
                     </div>
                 )}
@@ -147,10 +138,10 @@ const rundown = [
         <div class="section-intro centered">
             <h2>Run your show locally.</h2>
             <p>
-                The Shows App Connect is a planned companion for preparing a
-                show and running it on your venue network, even without internet.
+                The Shows App Connect is a planned companion for preparing a show and running it on
+                your venue network, even without internet.
             </p>
-            <div class="actions" style="justify-content: center; margin-top: 1.5rem;">
+            <div class="actions" style="justify-content: center; margin-top: 1.5rem">
                 <a href="/shows-connect">
                     <AppSubmitButton>Explore Shows Connect</AppSubmitButton>
                 </a>

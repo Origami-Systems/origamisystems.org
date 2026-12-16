@@ -12,14 +12,18 @@ const guide = getGuide(Astro.props.app as string)!;
     <ul>
         <li>
             <a href={`/${guide.id}/who-its-for`}>
-                <span class="feature-icon"><GuideIcon name="users" size={20} /></span>
+                <span class="feature-icon">
+                    <GuideIcon name="users" size={20} />
+                </span>
                 <strong>Who it's for</strong>
             </a>
         </li>
         {guide.features.map((f) => (
             <li>
                 <a href={`/${guide.id}/features/${f.slug}`}>
-                    <span class="feature-icon"><GuideIcon name={f.icon} size={20} /></span>
+                    <span class="feature-icon">
+                        <GuideIcon name={f.icon} size={20} />
+                    </span>
                     <strong>{f.title}</strong>
                 </a>
             </li>

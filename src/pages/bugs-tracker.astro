@@ -6,24 +6,26 @@ import BugsAndFeatureRequests from "@/bugs-tracker/BugsAndFeatureRequests.vue";
 
 <MainLayout
     title="Bug Tracker - Origami Systems"
-    description="Known issues and planned features for Origami Systems apps."
->
+    description="Known issues and planned features for Origami Systems apps.">
     <LargeTitleText>Bug<br />Tracker</LargeTitleText>
     <div class="bugs">
         <Card>
             <p>
                 Check the list below for known issues. If yours is missing,
-                <a class="text-link" href="/contact">report a bug</a> with the app
-                name, what you tried, and what happened.
+                <a class="text-link" href="/contact">
+                    report a bug
+                </a>
+                with the app name, what you tried, and what happened.
             </p>
             <p>
-                You can also browse all reports on our <a
+                You can also browse all reports on our
+                <a
                     class="text-link"
                     href="https://github.com/Origami-Systems/issues/issues"
-                    target="_blank"
-                >
+                    target="_blank">
                     GitHub Issues page
-                </a>.
+                </a>
+                .
             </p>
         </Card>
         <BugsAndFeatureRequests client:only="vue" />

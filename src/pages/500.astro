@@ -4,13 +4,16 @@ import MainLayout from "~/layouts/MainLayout.astro";
 const { error } = Astro.props;
 ---
 
-<MainLayout title="An Error Occurred - Origami Systems" description="Origami Systems could not load this page. Please try again later." noindex>
+<MainLayout
+    title="An Error Occurred - Origami Systems"
+    description="Origami Systems could not load this page. Please try again later."
+    noindex>
     <h1>An Error Occurred</h1>
-    <p>
-        Message: {error instanceof Error ? error.message : "Unknown error"}
-    </p>
+    <p>Message: {error instanceof Error ? error.message : "Unknown error"}</p>
 
     <a href="/">
-        <AppSubmitButton> Back </AppSubmitButton>
+        <AppSubmitButton>
+            Back
+        </AppSubmitButton>
     </a>
 </MainLayout>

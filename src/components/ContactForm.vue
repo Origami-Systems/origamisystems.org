@@ -5,23 +5,20 @@
             label="Name"
             placeholder="Enter your name"
             autocomplete="name"
-            required
-        />
+            required />
         <EmailField v-model="email" label="Email Address" placeholder="Enter your email" required />
         <TextField
             v-model="organization"
             label="Organization"
             placeholder="Your company, school, or group"
             autocomplete="organization"
-            required
-        />
+            required />
         <Field label="How did you hear about us?" required v-slot="field">
             <Dropdown
                 :id="field.id"
                 v-model="hear"
                 :options="howDidYouHearAboutUsOptions"
-                required
-            />
+                required />
         </Field>
         <TextField
             v-if="hear === 'Other'"
@@ -29,14 +26,12 @@
             label="Please specify"
             placeholder="Tell us where you heard about us"
             required
-            stacked
-        />
+            stacked />
         <TextArea
             v-model="question"
             label="What would you like to know more about?"
             placeholder="Tell us what interests you or any questions you have"
-            stacked
-        />
+            stacked />
         <input
             type="text"
             v-model="hp_field"
@@ -44,8 +39,7 @@
             autocomplete="off"
             tabindex="-1"
             aria-hidden="true"
-            style="display: none"
-        />
+            style="display: none" />
         <AppSubmitButton @click="submit" primary :disabled>Send Message</AppSubmitButton>
     </form>
 </template>

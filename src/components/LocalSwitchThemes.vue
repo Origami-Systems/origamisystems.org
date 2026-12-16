@@ -11,9 +11,7 @@ const { colorMode, switchThemes } = useColorTheme();
 // instead of some elements easing over --transition-time while others snap.
 function toggleTheme() {
     const root = document.documentElement;
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!("startViewTransition" in document) || reduceMotion) {
         root.classList.add("theme-switching");
@@ -29,9 +27,8 @@ function toggleTheme() {
     // Animations can be paused (e.g. background tabs), so don't rely on
     // `finished` alone to turn transitions back on.
     const done = () => root.classList.remove("theme-switching");
-    Promise.race([
-        transition.finished,
-        new Promise((resolve) => setTimeout(resolve, 500)),
-    ]).finally(done);
+    Promise.race([transition.finished, new Promise((resolve) => setTimeout(resolve, 500))]).finally(
+        done,
+    );
 }
 </script>

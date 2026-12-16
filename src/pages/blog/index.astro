@@ -11,49 +11,46 @@ const posts = (await getCollection("blog"))
 
 <MainLayout
     title="Blog - Origami Systems"
-    description="News, announcements, and releases from Origami Systems."
->
+    description="News, announcements, and releases from Origami Systems.">
     <LargeTitleText>Blog</LargeTitleText>
     <CardGrid>
-        {
-            posts.map(({ data }) => (
-                <article class="ignore-div">
-                    <a href={`/blog/${data.slug}/`} class="link">
-                        <div class="item">
-                            <div class="item-heading">
-                                <span class="item-icon">
-                                    {data.type === "announcement" ? (
-                                        <Megaphone size={20} aria-hidden="true" />
-                                    ) : (
-                                        <Newspaper size={20} aria-hidden="true" />
-                                    )}
-                                </span>
-                                <h2 class="title">{data.title}</h2>
-                            </div>
-                            <p class="description">{data.description}</p>
-                            <div class="extra">
-                                <Badge>
-                                    <span class="capitalize">{data.type}</span>
-                                </Badge>
-                                <div class="tags">
-                                    {data.tags.map((tag) => (
-                                        <span>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                            <time datetime={data.timestamp.toISOString()}>
-                                {data.timestamp.toLocaleDateString("en-US", {
-                                    month: "short",
-                                    day: "numeric",
-                                    year: "numeric",
-                                    timeZone: "UTC",
-                                })}
-                            </time>
+        {posts.map(({ data }) => (
+            <article class="ignore-div">
+                <a href={`/blog/${data.slug}/`} class="link">
+                    <div class="item">
+                        <div class="item-heading">
+                            <span class="item-icon">
+                                {data.type === "announcement" ? (
+                                    <Megaphone size={20} aria-hidden="true" />
+                                ) : (
+                                    <Newspaper size={20} aria-hidden="true" />
+                                )}
+                            </span>
+                            <h2 class="title">{data.title}</h2>
                         </div>
-                    </a>
-                </article>
-            ))
-        }
+                        <p class="description">{data.description}</p>
+                        <div class="extra">
+                            <Badge>
+                                <span class="capitalize">{data.type}</span>
+                            </Badge>
+                            <div class="tags">
+                                {data.tags.map((tag) => (
+                                    <span>{tag}</span>
+                                ))}
+                            </div>
+                        </div>
+                        <time datetime={data.timestamp.toISOString()}>
+                            {data.timestamp.toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                                timeZone: "UTC",
+                            })}
+                        </time>
+                    </div>
+                </a>
+            </article>
+        ))}
     </CardGrid>
 </MainLayout>
 

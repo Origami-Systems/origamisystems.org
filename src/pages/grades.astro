@@ -1,12 +1,6 @@
 ---
 import { AppSubmitButton, Card } from "@origami-systems/ui";
-import {
-    BookOpen,
-    ClipboardCheck,
-    GraduationCap,
-    HeartHandshake,
-    Layers,
-} from "@lucide/astro";
+import { BookOpen, ClipboardCheck, GraduationCap, HeartHandshake, Layers } from "@lucide/astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheGradesAppWordmark from "@/wordmarks/TheGradesAppWordmark.astro";
 
@@ -44,8 +38,7 @@ const features = [
     image="/icons/grades/light/square@3x.png"
     imageAlt="The Grades App icon"
     description="Gradebooks, attendance, coursework, and student records for schools. The Grades App is coming soon."
-    mainClass="marketing grades-page"
->
+    mainClass="marketing grades-page">
     <section class="hero">
         <div class="hero-copy">
             <div class="wordmark">
@@ -90,7 +83,10 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>School information in one place.</h2>
-            <p>Teachers, students, and families will be able to check classwork and school records alongside their other Origami Systems apps.</p>
+            <p>
+                Teachers, students, and families will be able to check classwork and school records
+                alongside their other Origami Systems apps.
+            </p>
         </div>
     </section>
 
@@ -176,11 +172,7 @@ const features = [
         gap: 0.4rem;
         padding: 1.5rem;
         border-radius: var(--border-radius);
-        background: color-mix(
-            in srgb,
-            var(--accent) 14%,
-            var(--card-background)
-        );
+        background: color-mix(in srgb, var(--accent) 14%, var(--card-background));
     }
     .preview-header strong {
         font-size: 1.8rem;

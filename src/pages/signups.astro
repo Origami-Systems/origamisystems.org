@@ -1,14 +1,7 @@
 ---
 import GettingStarted from "@/GettingStarted.astro";
 import { AppSubmitButton, Card } from "@origami-systems/ui";
-import {
-    CalendarClock,
-    ClipboardList,
-    Gauge,
-    Hourglass,
-    Link2,
-    UsersRound,
-} from "@lucide/astro";
+import { CalendarClock, ClipboardList, Gauge, Hourglass, Link2, UsersRound } from "@lucide/astro";
 import GuideLinks from "@/guides/GuideLinks.astro";
 import MainLayout from "~/layouts/MainLayout.astro";
 import TheSignupsAppWordmark from "@/wordmarks/TheSignupsAppWordmark.astro";
@@ -53,8 +46,7 @@ const features = [
     image="/icons/signups/light/square@3x.png"
     imageAlt="The Signups App icon"
     description="Collect signups for events, shifts, and volunteer work with slots, capacity limits, and waitlists."
-    mainClass="marketing signups-page"
->
+    mainClass="marketing signups-page">
     <section class="hero">
         <div class="hero-copy">
             <div class="wordmark">
@@ -62,15 +54,13 @@ const features = [
             </div>
             <h1>Signups without the spreadsheet.</h1>
             <p class="hero-tagline">
-                Set up a form in minutes, share one link, and let the slots fill
-                themselves.
+                Set up a form in minutes, share one link, and let the slots fill themselves.
             </p>
             <div class="actions">
                 <a
                     href="https://signups.origamisystems.org"
                     target="_blank"
-                    rel="noopener noreferrer"
-                >
+                    rel="noopener noreferrer">
                     <AppSubmitButton theme="signups" primary>
                         Open The Signups App
                     </AppSubmitButton>
@@ -89,44 +79,41 @@ const features = [
     <section class="page-section">
         <div class="section-intro centered">
             <h2>Everyone knows where they're needed.</h2>
-            <p>See who’s signed up and which slots are still open for volunteer shifts, parent conferences, or practices.</p>
+            <p>
+                See who’s signed up and which slots are still open for volunteer shifts, parent
+                conferences, or practices.
+            </p>
         </div>
     </section>
 
     <section class="feature-grid" aria-label="Features">
         {features.map((feature, index) => (
-            <Card
-                class:list={[
-                    "feature",
-                    { wide: index === 0 || index === features.length - 1 },
-                ]}
-            >
+            <Card class:list={["feature", { wide: index === 0 || index === features.length - 1 }]}>
                 <span class="feature-icon">
                     <feature.icon size={24} aria-hidden="true" />
                 </span>
                 <h3>{feature.title}</h3>
                 <p>{feature.text}</p>
                 {index === 0 && (
-                    <div
-                        class="feature-example"
-                        aria-label="Example signup slots"
-                    >
+                    <div class="feature-example" aria-label="Example signup slots">
                         <span>
-                            Setup crew <strong>4 of 6 filled</strong>
+                            Setup crew
+                            <strong>4 of 6 filled</strong>
                         </span>
                         <span>
-                            Ticket booth <strong>4 of 4 filled</strong>
+                            Ticket booth
+                            <strong>4 of 4 filled</strong>
                         </span>
                         <span>
-                            Cleanup <strong>2 of 5 filled</strong>
+                            Cleanup
+                            <strong>2 of 5 filled</strong>
                         </span>
                     </div>
                 )}
                 {index === features.length - 1 && (
                     <div class="feature-example">
                         <span>
-                            Fall Festival Volunteers{" "}
-                            <strong>10 participants</strong>
+                            Fall Festival Volunteers <strong>10 participants</strong>
                         </span>
                     </div>
                 )}
@@ -144,11 +131,7 @@ const features = [
             <p>Sign in with your Origami Systems account to create a form.</p>
         </div>
         <div class="actions">
-            <a
-                href="https://signups.origamisystems.org"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
+            <a href="https://signups.origamisystems.org" target="_blank" rel="noopener noreferrer">
                 <AppSubmitButton theme="signups" primary>
                     Open The Signups App
                 </AppSubmitButton>
@@ -156,8 +139,7 @@ const features = [
             <a
                 href="https://help.origamisystems.org/signups"
                 target="_blank"
-                rel="noopener noreferrer"
-            >
+                rel="noopener noreferrer">
                 <AppSubmitButton>
                     Read the Guides
                 </AppSubmitButton>

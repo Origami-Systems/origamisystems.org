@@ -20,11 +20,14 @@ const others = guide.features.filter((f) => f.slug !== feature.slug);
 
 <MainLayout
     title={`${feature.title} - ${guide.name} - Origami Systems`}
-    description={guide.soon ? `${guide.name} is coming soon. ${feature.summary}` : `${guide.name} — ${feature.summary}`}
+    description={
+        guide.soon
+            ? `${guide.name} is coming soon. ${feature.summary}`
+            : `${guide.name} — ${feature.summary}`
+    }
     image={guide.image}
     imageAlt={`${guide.name} icon`}
-    mainClass="marketing guide-page"
->
+    mainClass="marketing guide-page">
     <GuideHeader guide={guide} feature={feature} />
 
     <article class="page-section detail" style={`--accent: ${guide.accent}`}>
@@ -33,7 +36,11 @@ const others = guide.features.filter((f) => f.slug !== feature.slug);
                 <h2>{section.heading}</h2>
                 <p>{section.body}</p>
                 {section.points && (
-                    <ul>{section.points.map((point) => <li>{point}</li>)}</ul>
+                    <ul>
+                        {section.points.map((point) => (
+                            <li>{point}</li>
+                        ))}
+                    </ul>
                 )}
             </section>
         ))}
@@ -47,14 +54,18 @@ const others = guide.features.filter((f) => f.slug !== feature.slug);
             {others.map((other) => (
                 <li>
                     <a href={`/${guide.id}/features/${other.slug}`}>
-                        <span class="feature-icon"><GuideIcon name={other.icon} size={20} /></span>
+                        <span class="feature-icon">
+                            <GuideIcon name={other.icon} size={20} />
+                        </span>
                         <strong>{other.title}</strong>
                     </a>
                 </li>
             ))}
             <li>
                 <a href={`/${guide.id}/who-its-for`}>
-                    <span class="feature-icon"><GuideIcon name="users" size={20} /></span>
+                    <span class="feature-icon">
+                        <GuideIcon name="users" size={20} />
+                    </span>
                     <strong>Who it's for</strong>
                 </a>
             </li>
@@ -78,10 +89,10 @@ const others = guide.features.filter((f) => f.slug !== feature.slug);
                     </AppSubmitButton>
                 </a>
             )}
-            <a href={guide.soon ? "/contact" : "https://help.origamisystems.org"} {...(guide.soon ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
-                <AppSubmitButton>
-                    {guide.soon ? "Talk to Us" : "Read the Guides"}
-                </AppSubmitButton>
+            <a
+                href={guide.soon ? "/contact" : "https://help.origamisystems.org"}
+                {...(guide.soon ? {} : { target: "_blank", rel: "noopener noreferrer" })}>
+                <AppSubmitButton>{guide.soon ? "Talk to Us" : "Read the Guides"}</AppSubmitButton>
             </a>
         </div>
     </section>

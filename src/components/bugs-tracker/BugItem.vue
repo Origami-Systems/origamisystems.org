@@ -5,9 +5,9 @@
             <span
                 class="status-text capitalize"
                 style="color: var(--always-white)"
-                :class="{ [issue.state]: true }"
-                >{{ issue.state }}</span
-            >
+                :class="{ [issue.state]: true }">
+                {{ issue.state }}
+            </span>
         </div>
     </a>
 </template>

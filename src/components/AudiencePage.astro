@@ -5,7 +5,11 @@ import GuideIcon from "@/guides/GuideIcon.astro";
 import type { GuideIcon as IconName } from "~/utils/appGuides";
 
 const apps = {
-    house: { name: "The House App", href: "https://the-house-app.com/who-its-for", accent: "var(--house-app)" },
+    house: {
+        name: "The House App",
+        href: "https://the-house-app.com/who-its-for",
+        accent: "var(--house-app)",
+    },
     signups: { name: "The Signups App", href: "/signups", accent: "var(--signups-app)" },
     shows: { name: "The Shows App", href: "/shows", accent: "var(--shows-app)" },
     identity: { name: "Identity", href: "/identity", accent: "var(--origami-systems)" },
@@ -27,22 +31,32 @@ const { title, description, heading, examples, scenario } = Astro.props;
         <LargeTitleText>{title}</LargeTitleText>
         <p class="lede">{description}</p>
         <div class="actions">
-            <a href="/contact"><AppSubmitButton primary client:load>Talk to Us</AppSubmitButton></a>
-            <a href="/products"><AppSubmitButton client:load>Explore Our Apps</AppSubmitButton></a>
+            <a href="/contact">
+                <AppSubmitButton primary client:load>Talk to Us</AppSubmitButton>
+            </a>
+            <a href="/products">
+                <AppSubmitButton client:load>Explore Our Apps</AppSubmitButton>
+            </a>
         </div>
     </header>
 
     <section class="page-section">
-        <div class="section-intro"><h2>{heading}</h2></div>
+        <div class="section-intro">
+            <h2>{heading}</h2>
+        </div>
         <CardGrid class="card-grid-wide" minWidth="360px">
             {examples.map(({ app, icon, title, text }) => (
                 <Card heading="h3" style={`--accent: ${apps[app].accent}`}>
                     <span slot="title" class="card-title-row">
-                        <span class="feature-icon"><GuideIcon name={icon} size={22} /></span>
+                        <span class="feature-icon">
+                            <GuideIcon name={icon} size={22} />
+                        </span>
                         {title}
                     </span>
                     <p>{text}</p>
-                    <a href={apps[app].href} class="text-link card-link">Learn about {apps[app].name}</a>
+                    <a href={apps[app].href} class="text-link card-link">
+                        Learn about {apps[app].name}
+                    </a>
                 </Card>
             ))}
         </CardGrid>
@@ -51,10 +65,14 @@ const { title, description, heading, examples, scenario } = Astro.props;
     <section class="cta">
         <div class="cta-copy">
             <h2>{scenario}</h2>
-            <p><slot /></p>
+            <p>
+                <slot />
+            </p>
         </div>
         <div class="actions">
-            <a href="/contact"><AppSubmitButton primary client:load>Contact Us</AppSubmitButton></a>
+            <a href="/contact">
+                <AppSubmitButton primary client:load>Contact Us</AppSubmitButton>
+            </a>
         </div>
     </section>
 </MainLayout>

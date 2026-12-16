@@ -17,8 +17,7 @@ const { guide } = Astro.props as { guide: AppGuide };
     description={guide.whoLede}
     image={guide.image}
     imageAlt={`${guide.name} icon`}
-    mainClass="marketing guide-page"
->
+    mainClass="marketing guide-page">
     <GuideHeader guide={guide} />
 
     <section class="page-section" style={`--accent: ${guide.accent}`}>
@@ -26,12 +25,16 @@ const { guide } = Astro.props as { guide: AppGuide };
             {guide.audiences.map((audience) => (
                 <Card heading="h2">
                     <span slot="title" class="card-title-row">
-                        <span class="feature-icon"><GuideIcon name={audience.icon} size={22} /></span>
+                        <span class="feature-icon">
+                            <GuideIcon name={audience.icon} size={22} />
+                        </span>
                         {audience.title}
                     </span>
                     <p>{audience.text}</p>
                     <ul class="examples" aria-label="Examples">
-                        {audience.examples.map((example) => <li>{example}</li>)}
+                        {audience.examples.map((example) => (
+                            <li>{example}</li>
+                        ))}
                     </ul>
                 </Card>
             ))}
@@ -46,7 +49,9 @@ const { guide } = Astro.props as { guide: AppGuide };
             {guide.features.map((feature) => (
                 <li>
                     <a href={`/${guide.id}/features/${feature.slug}`}>
-                        <span class="feature-icon"><GuideIcon name={feature.icon} size={22} /></span>
+                        <span class="feature-icon">
+                            <GuideIcon name={feature.icon} size={22} />
+                        </span>
                         <span>
                             <strong>{feature.title}</strong>
                             <span>{feature.summary}</span>
@@ -62,7 +67,9 @@ const { guide } = Astro.props as { guide: AppGuide };
             <h2>When to pick something else.</h2>
         </div>
         <ul class="not-for">
-            {guide.notFor.map((item) => <li>{item}</li>)}
+            {guide.notFor.map((item) => (
+                <li>{item}</li>
+            ))}
         </ul>
     </section>
 
@@ -132,7 +139,9 @@ const { guide } = Astro.props as { guide: AppGuide };
         padding: 20px;
         color: inherit;
         text-decoration: none;
-        transition: border-color var(--transition-time), var(--color-transitions);
+        transition:
+            border-color var(--transition-time),
+            var(--color-transitions);
     }
     .feature-links a:is(:hover, :focus-visible) {
         border-color: var(--accent);

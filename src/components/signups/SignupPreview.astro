@@ -14,37 +14,38 @@ const slots = [
             <strong class="signup-title">Fall Festival Volunteers</strong>
             <span>Help us set up, run, and clean up this year's festival.</span>
             <span class="meta">
-                <MapPin size={15} aria-hidden="true" /> Community Center
+                <MapPin size={15} aria-hidden="true" />
+                Community Center
             </span>
             <span class="meta">
-                <CalendarDays size={15} aria-hidden="true" /> Starts Oct 12, 8:00 AM
+                <CalendarDays size={15} aria-hidden="true" />
+                Starts Oct 12, 8:00 AM
             </span>
         </div>
     </div>
 
     <div class="section">
         <strong class="section-title">Saturday</strong>
-        {
-            slots.map((slot) => {
-                const full = slot.filled >= slot.capacity;
-                return (
-                    <div class="slot">
-                        <div class="slot-info">
-                            <strong>{slot.title}</strong>
-                            <span class="meta">
-                                <Clock size={14} aria-hidden="true" /> {slot.time}
-                            </span>
-                            <span class="capacity">
-                                {slot.filled} of {slot.capacity} spots filled
-                            </span>
-                        </div>
-                        <span class={full ? "fake-button" : "fake-button primary"}>
-                            {full ? "Join waitlist" : "Sign up"}
+        {slots.map((slot) => {
+            const full = slot.filled >= slot.capacity;
+            return (
+                <div class="slot">
+                    <div class="slot-info">
+                        <strong>{slot.title}</strong>
+                        <span class="meta">
+                            <Clock size={14} aria-hidden="true" />
+                            {slot.time}
+                        </span>
+                        <span class="capacity">
+                            {slot.filled} of {slot.capacity} spots filled
                         </span>
                     </div>
-                );
-            })
-        }
+                    <span class={full ? "fake-button" : "fake-button primary"}>
+                        {full ? "Join waitlist" : "Sign up"}
+                    </span>
+                </div>
+            );
+        })}
     </div>
 </div>
 

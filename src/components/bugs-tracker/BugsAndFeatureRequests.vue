@@ -1,35 +1,24 @@
 <template>
     <div class="settings">
         <div class="search">
-            <TextField
-                v-model="search"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-            />
+            <TextField v-model="search" type="search" placeholder="Search" aria-label="Search" />
         </div>
         <Dropdown
             :options="['Issues', 'Feature Requests']"
             v-model="mode"
             class="mode"
-            aria-label="Type"
-        />
+            aria-label="Type" />
         <Dropdown
             :options="['Open', 'Closed']"
             v-model="status"
             class="status"
             width="140px"
-            aria-label="Status"
-        />
+            aria-label="Status" />
     </div>
     <RoundedContainer v-if="mode === 'Issues'">
         <template #title>Known Issues</template>
         <AppSkeleton v-if="loading" loading label="Loading issues">
-            <div
-                v-for="item in placeholders"
-                :key="item.id"
-                class="left-aligned"
-            >
+            <div v-for="item in placeholders" :key="item.id" class="left-aligned">
                 <BugItem :issue="item" />
             </div>
         </AppSkeleton>
@@ -37,15 +26,13 @@
             v-else-if="filtered.length > 0"
             v-for="issue in filtered"
             :key="issue.id"
-            class="left-aligned"
-        >
+            class="left-aligned">
             <BugItem :issue="issue" />
         </div>
         <div v-else class="left-aligned">
             <div class="container">
                 <span class="title">
-                    No known issues at this time. If you encounter any problems,
-                    please report them!
+                    No known issues at this time. If you encounter any problems, please report them!
                 </span>
             </div>
         </div>
@@ -53,11 +40,7 @@
     <RoundedContainer v-if="mode === 'Feature Requests'">
         <template #title>Enhancements and Feature Requests</template>
         <AppSkeleton v-if="loading" loading label="Loading feature requests">
-            <div
-                v-for="item in placeholders"
-                :key="item.id"
-                class="left-aligned"
-            >
+            <div v-for="item in placeholders" :key="item.id" class="left-aligned">
                 <EnhancementItem :enhancement="item" />
             </div>
         </AppSkeleton>
@@ -65,15 +48,14 @@
             v-else-if="filtered.length > 0"
             v-for="enhancement in filtered"
             :key="enhancement.id"
-            class="left-aligned"
-        >
+            class="left-aligned">
             <EnhancementItem :enhancement="enhancement" />
         </div>
         <div v-else class="left-aligned">
             <div class="container">
                 <span class="title">
-                    No known enhancements or feature requests at this time. If
-                    you have any ideas for new features, please let us know!
+                    No known enhancements or feature requests at this time. If you have any ideas
+                    for new features, please let us know!
                 </span>
             </div>
         </div>
@@ -83,12 +65,7 @@
 <script setup lang="ts">
 import type { GitHubIssue } from "~/types/GitHubIssue";
 import { computed, onMounted, ref } from "vue";
-import {
-    AppSkeleton,
-    Dropdown,
-    RoundedContainer,
-    TextField,
-} from "@origami-systems/ui";
+import { AppSkeleton, Dropdown, RoundedContainer, TextField } from "@origami-systems/ui";
 import BugItem from "./BugItem.vue";
 import EnhancementItem from "./EnhancementItem.vue";
 import { getEnhancements } from "@utils/GetEnhancements";
@@ -134,10 +111,7 @@ const filtered = computed<GitHubIssue[]>(() => {
 });
 
 onMounted(async () => {
-    const [issueData, enhancementData] = await Promise.all([
-        getIssues(),
-        getEnhancements(),
-    ]);
+    const [issueData, enhancementData] = await Promise.all([getIssues(), getEnhancements()]);
     issues.value = issueData;
     enhancements.value = enhancementData;
     loading.value = false;
