@@ -1,6 +1,7 @@
 ---
 import { type CollectionEntry, getCollection, render } from "astro:content";
 import "~/styles/article.css";
+import { Apps } from "@origami-systems/config";
 import MainLayout from "~/layouts/MainLayout.astro";
 import { components } from "@/ContentComponents.astro";
 
@@ -26,7 +27,7 @@ const { Content } = await render(post);
     description={data.description}
     type="article"
     publishedTime={data.timestamp}>
-    <article class="blog">
+    <article class="blog" style={{ "--accent": Apps[data.app].accent }}>
         <header>
             <h1>{data.title}</h1>
             <div class="description">{data.description}</div>
