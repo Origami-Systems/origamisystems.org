@@ -11,7 +11,7 @@ import MainLayout from "~/layouts/MainLayout.astro";
         <header>
             <h1>Privacy Policy</h1>
             <div class="description">
-                Effective date: November 23, 2026 · Last updated: November 23, 2026
+                Effective date: December 22, 2026 · Last updated: December 22, 2026
             </div>
         </header>
         <hr />
@@ -46,7 +46,8 @@ import MainLayout from "~/layouts/MainLayout.astro";
                     <li>
                         A few companies help us run the Services, such as Stripe for payments,
                         Google for email, and Sentry for finding bugs. Sentry may record how pages
-                        behave, with all text and typing hidden.
+                        behave, with all text and typing hidden. It receives your account ID, but
+                        not your name or email address.
                     </li>
                     <li>
                         You can delete a personal account in the Account app. It is permanently
@@ -321,8 +322,10 @@ import MainLayout from "~/layouts/MainLayout.astro";
                 records a sample of sessions (session replay) so we can see how a page behaved when
                 something went wrong. Session replay masks all text and form input and blocks images
                 and media before the recording leaves your browser, so the recordings show page
-                structure, clicks, and navigation, not what you typed or read. We have configured
-                Sentry not to collect user identity information, cookies, request headers, request
+                structure, clicks, and navigation, not what you typed or read. When you are signed
+                in, Sentry also receives your account ID, account type, organization ID, and session
+                ID, so we can find and fix problems that affect you. We have configured Sentry not
+                to collect your name, email address, IP address, cookies, request headers, request
                 bodies, or URL query parameters.
             </p>
             <h2 id="where-information-comes-from">Where information comes from</h2>
