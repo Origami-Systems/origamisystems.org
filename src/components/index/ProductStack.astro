@@ -29,16 +29,6 @@ const products = [
         dark: signupsDark,
     },
     {
-        name: "The Grades App",
-        description: "Gradebooks and assignments for teachers.",
-        href: "/grades",
-        accent: "var(--grades-app)",
-        light: gradesLight,
-        dark: gradesDark,
-        soon: true,
-        theme: "grades" as const,
-    },
-    {
         name: "The Shows App",
         description: "Show schedules, slides, and live cues.",
         href: "/shows",
@@ -47,6 +37,16 @@ const products = [
         dark: showsDark,
         soon: true,
         theme: "shows" as const,
+    },
+    {
+        name: "The Grades App",
+        description: "Gradebooks and assignments for teachers.",
+        href: "/grades",
+        accent: "var(--grades-app)",
+        light: gradesLight,
+        dark: gradesDark,
+        soon: true,
+        theme: "grades" as const,
     },
 ];
 ---
@@ -116,9 +116,6 @@ const products = [
         flex-wrap: wrap;
         align-items: center;
         gap: 4px 10px;
-    }
-    .name :global(.label) {
-        color: var(--text-0);
     }
     a.product:hover,
     a.product:focus-visible {
