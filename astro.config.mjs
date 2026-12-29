@@ -10,6 +10,8 @@ import mdx from "@astrojs/mdx";
 export default defineConfig({
     site: "https://origamisystems.org",
     output: "static",
+    // Astro 7 drops the space at a line break before a link or bold text by default, which joins words.
+    compressHTML: true,
     redirects: {
         "/house": "https://the-house-app.com",
         "/house/who-its-for": "https://the-house-app.com/who-its-for",
